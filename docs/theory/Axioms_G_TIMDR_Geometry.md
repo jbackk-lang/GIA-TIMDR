@@ -1,16 +1,15 @@
 # Axioms G — TIMDR-Geometry: aksjomaty gałęzi geometrycznej
 
-**EN:** Formal axioms for the geometric branch of TIMDR — the triangle
-model, surfaces, normals, and surface-twist. Distinct from the
-signal-domain branch (`Axioms_S_TIMDR_Signal.md`) and the modal branch
-(`Axioms_K_TIMDR.md`) — shared words ("skręt", "rezonans") name
-different objects across the three, not different levels of one
-theory.
-**PL:** Gałąź G opisuje wyłącznie model geometryczny trójkąta,
-powierzchni i skrętu powierzchniowego. Nie dotyczy sygnałów czasowych
-(M, S) ani rezonansu modalnego (K) — wspólne słowa ("skręt",
-"rezonans") oznaczają różne obiekty w trzech gałęziach, nie różne
-poziomy jednej teorii.
+**EN:** Formal axioms for the geometric domain of TIMDR — the triangle
+model, surfaces, normals, and surface-twist. Its mathematical objects
+and operators are distinct from the signal-domain and modal-domain
+objects; this formal separation does not assert ontological isolation.
+**PL:** Gałąź G formalizuje domenę geometryczną TIMDR — model trójkąta,
+powierzchnie, normalne i skręt powierzchniowy. Jej obiekty i operatory
+są matematycznie odrębne od obiektów gałęzi sygnałowej i modalnej;
+to rozdzielenie formalne nie oznacza ontologicznej izolacji. Nadrzędne
+powiązanie określa A0-A9 w
+[Axioms_0_Primary_Structure_Signal_Information.md](./Axioms_0_Primary_Structure_Signal_Information.md).
 
 Status całej gałęzi pozostaje **koncepcyjny** (G7): nie oznacza to braku
 implementacji poszczególnych operatorów. G1-G3 definiują obiekty i
