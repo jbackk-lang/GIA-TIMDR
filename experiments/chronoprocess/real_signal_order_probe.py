@@ -56,20 +56,37 @@ def summarize(signal: np.ndarray, start: int, stop: int) -> dict:
     t = np.arange(start, stop, dtype=float) / FS
     cp = Chronoprocess(T=t, signal=segment)
     rate = cp.x_rate()
+    observed_lag1 = lag1(segment)
+    observed_rate_rms = float(np.sqrt(np.mean(rate ** 2)))
 
-    shuffled = lcg_shuffle(segment)
-    shuffled_cp = Chronoprocess(T=t, signal=shuffled)
-    shuffled_rate = shuffled_cp.x_rate()
+    null_lag1 = []
+    null_rate_rms = []
+    for k in range(1, 201):
+        shuffled = lcg_shuffle(segment, seed=20261222 + k * 7919)
+        shuffled_cp = Chronoprocess(T=t, signal=shuffled)
+        shuffled_rate = shuffled_cp.x_rate()
+        null_lag1.append(lag1(shuffled))
+        null_rate_rms.append(float(np.sqrt(np.mean(shuffled_rate ** 2))))
 
+    null_lag1 = np.asarray(null_lag1)
+    null_rate_rms = np.asarray(null_rate_rms)
     return {
         "samples": int(segment.size),
-        "signal_lag1": lag1(segment),
-        "signal_lag1_shuffled": lag1(shuffled),
-        "rate_rms": float(np.sqrt(np.mean(rate ** 2))),
-        "rate_rms_shuffled": float(np.sqrt(np.mean(shuffled_rate ** 2))),
-        "rate_rms_ratio_shuffled_to_ordered": float(
-            np.sqrt(np.mean(shuffled_rate ** 2)) /
-            max(np.sqrt(np.mean(rate ** 2)), np.finfo(float).tiny)
+        "signal_lag1": observed_lag1,
+        "permutation_lag1_median": float(np.median(null_lag1)),
+        "permutation_lag1_95pct": np.quantile(null_lag1, [0.025, 0.975]).tolist(),
+        "permutation_p_lag1_upper": float(
+            (1 + np.count_nonzero(null_lag1 >= observed_lag1)) / 201
+        ),
+        "signal_rate_rms_per_second": observed_rate_rms,
+        "permutation_rate_rms_median": float(np.median(null_rate_rms)),
+        "permutation_rate_rms_95pct": np.quantile(null_rate_rms, [0.025, 0.975]).tolist(),
+        "permutation_p_rate_lower": float(
+            (1 + np.count_nonzero(null_rate_rms <= observed_rate_rms)) / 201
+        ),
+        "rate_rms_permutation_to_ordered_ratio": float(
+            np.median(null_rate_rms) /
+            max(observed_rate_rms, np.finfo(float).tiny)
         ),
     }
 
@@ -81,7 +98,7 @@ def main() -> None:
         "source_repository": "jbackk-lang/TIMDR-Earthquake-Core",
         "sample_rate_hz": FS,
         "event_index": EVENT_IDX,
-        "control": "deterministic permutation; amplitude multiset preserved",
+        "control": "200 deterministic permutations per window; amplitude multiset preserved",
         "windows": {
             "pre_event": [0, EVENT_IDX],
             "early_coda": [EVENT_IDX, 12004],
