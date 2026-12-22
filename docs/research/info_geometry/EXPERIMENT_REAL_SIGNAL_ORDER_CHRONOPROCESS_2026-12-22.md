@@ -222,3 +222,14 @@ Korelacja przy zerowym przesunięciu jest bliska zeru w każdym oknie. Maksima w
 To porównanie nie jest testem lokalizacji źródła ani rekonstrukcji geometrii. Dwa kanały jednego zdarzenia nie stanowią też niezależnych replikacji. Dodatkowo maksimum korelacji jest wybierane spośród wielu opóźnień, dlatego nie podajemy dla niego p-value bez osobnego modelu zerowego i korekty za przeszukiwanie opóźnień.
 
 Skrypt powtarzający zawiera teraz tę kontrolę między stacjami; jego wykonanie w środowisku repozytoriów siostrzanych nadal pozostaje do potwierdzenia.
+
+
+### 10.9 Audyt integracji: kopia formalizmu w GIA-TIMDR
+
+Kontrola workflow ujawniła, że GIA-TIMDR zawiera własną kopię katalogu `TIMDR-Time-Formalism/`, której testy uruchamia CI tego repozytorium. Kopia ta była starsza od samodzielnego repozytorium Chronoprocesu: nie zawierała jeszcze `signal`, `x_rate()` ani `x_acceleration()`. W konsekwencji wcześniejszy zielony przebieg 38 testów formalizmów nie obejmował nowego rozszerzenia, mimo że testował starszy Chronoproces.
+
+Skorygowano rozjazd: zsynchronizowano w GIA-TIMDR:
+- `TIMDR-Time-Formalism/timdr_time/chronoprocess.py`;
+- `TIMDR-Time-Formalism/tests/test_chronoprocess.py`.
+
+Kopia vendored i samodzielne repozytorium mają teraz tę samą implementację i testy Chronoprocesu. Nowy workflow CI został uruchomiony po synchronizacji; jego wynik trzeba odczytać osobno. Samo zsynchronizowanie plików nie jest dowodem przejścia testów.
