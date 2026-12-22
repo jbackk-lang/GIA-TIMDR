@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Real-data probe: does chronological ordering carry signal-dynamics structure?
+"""Real-data Chronoprocess probe: temporal order at signal, rate and acceleration levels.
 
-Uses the archived Ridgecrest 2019 HHZ records (CLC and RIO) from the
-sibling TIMDR-Earthquake-Core repository. The permutation control preserves
-the amplitude multiset but destroys sample order. This is a general
-signal-dynamics test, NOT a test of information memory or boundary geometry.
-Run from the GIA-TIMDR repository root with the three formalism sibling
-repositories available.
+Uses Ridgecrest 2019 HHZ records (CLC and RIO) from the sibling
+TIMDR-Earthquake-Core repository. Controls include global sample
+permutations and block permutations that preserve short contiguous
+segments while changing their order. This is an exploratory one-event,
+two-station study, not a test of information memory or boundary geometry.
+Run from the GIA-TIMDR repository root with TIMDR-Time-Formalism and
+TIMDR-Earthquake-Core available as sibling repositories.
 """
 from __future__ import annotations
 
@@ -27,95 +28,152 @@ DATA_ROOT = (
 sys.path.insert(0, str(TIME_REPO))
 from timdr_time import Chronoprocess  # noqa: E402
 
-FS = 100.0
 EVENT_IDX = 6004
+WINDOWS = {
+    "pre_event": (0, EVENT_IDX),
+    "early_coda": (EVENT_IDX, 12004),
+    "late_coda": (24000, 30000),
+}
+BLOCK_LENGTHS = (5, 10, 25, 50, 100, 200)
+N_CONTROLS = 199
 
 
-def load_signal(path: Path) -> np.ndarray:
+def load_record(path: Path) -> tuple[np.ndarray, np.ndarray]:
+    rows = []
     with path.open(newline="") as stream:
-        return np.asarray([float(row[1]) for row in csv.reader(stream)], dtype=float)
-
-
-def lcg_shuffle(values: np.ndarray, seed: int = 20261222) -> np.ndarray:
-    result = values.copy()
-    state = seed & 0xFFFFFFFF
-    for i in range(len(result) - 1, 0, -1):
-        state = (1664525 * state + 1013904223) & 0xFFFFFFFF
-        j = state % (i + 1)
-        result[i], result[j] = result[j], result[i]
-    return result
+        for row in csv.reader(stream):
+            if len(row) < 2:
+                continue
+            try:
+                rows.append((float(row[0]), float(row[1])))
+            except ValueError:
+                continue
+    values = np.asarray(rows, dtype=float)
+    if values.ndim != 2 or values.shape[1] != 2 or values.shape[0] < 2:
+        raise ValueError(f"{path}: expected at least two numeric time/value rows")
+    return values[:, 0], values[:, 1]
 
 
 def lag1(values: np.ndarray) -> float:
     centered = values - values.mean()
-    return float(np.dot(centered[1:], centered[:-1]) / np.dot(centered, centered))
+    denominator = float(np.dot(centered, centered))
+    if denominator == 0.0:
+        return float("nan")
+    return float(np.dot(centered[1:], centered[:-1]) / denominator)
 
 
-def summarize(signal: np.ndarray, start: int, stop: int) -> dict:
-    segment = signal[start:stop]
-    t = np.arange(start, stop, dtype=float) / FS
-    cp = Chronoprocess(T=t, signal=segment)
+def rms(values: np.ndarray) -> float:
+    return float(np.sqrt(np.mean(np.square(values))))
+
+
+def linear_detrend(values: np.ndarray) -> np.ndarray:
+    index = np.arange(values.size, dtype=float)
+    slope, intercept = np.polyfit(index, values, 1)
+    return values - (slope * index + intercept)
+
+
+def block_shuffle(values: np.ndarray, block_length: int, seed: int) -> np.ndarray:
+    blocks = [
+        values[start:start + block_length].copy()
+        for start in range(0, values.size, block_length)
+    ]
+    rng = np.random.default_rng(seed)
+    order = rng.permutation(len(blocks))
+    return np.concatenate([blocks[i] for i in order])
+
+
+def metrics(times: np.ndarray, values: np.ndarray) -> dict:
+    cp = Chronoprocess(T=times, signal=values)
     rate = cp.x_rate()
-    observed_lag1 = lag1(segment)
-    observed_rate_rms = float(np.sqrt(np.mean(rate ** 2)))
-
-    null_lag1 = []
-    null_rate_rms = []
-    for k in range(1, 201):
-        shuffled = lcg_shuffle(segment, seed=20261222 + k * 7919)
-        shuffled_cp = Chronoprocess(T=t, signal=shuffled)
-        shuffled_rate = shuffled_cp.x_rate()
-        null_lag1.append(lag1(shuffled))
-        null_rate_rms.append(float(np.sqrt(np.mean(shuffled_rate ** 2))))
-
-    null_lag1 = np.asarray(null_lag1)
-    null_rate_rms = np.asarray(null_rate_rms)
+    acceleration = cp.x_acceleration()
     return {
-        "samples": int(segment.size),
-        "signal_lag1": observed_lag1,
-        "permutation_lag1_median": float(np.median(null_lag1)),
-        "permutation_lag1_95pct": np.quantile(null_lag1, [0.025, 0.975]).tolist(),
-        "permutation_p_lag1_upper": float(
-            (1 + np.count_nonzero(null_lag1 >= observed_lag1)) / 201
-        ),
-        "signal_rate_rms_per_second": observed_rate_rms,
-        "permutation_rate_rms_median": float(np.median(null_rate_rms)),
-        "permutation_rate_rms_95pct": np.quantile(null_rate_rms, [0.025, 0.975]).tolist(),
-        "permutation_p_rate_lower": float(
-            (1 + np.count_nonzero(null_rate_rms <= observed_rate_rms)) / 201
-        ),
-        "rate_rms_permutation_to_ordered_ratio": float(
-            np.median(null_rate_rms) /
-            max(observed_rate_rms, np.finfo(float).tiny)
+        "signal_lag1": lag1(values),
+        "signal_lag1_linear_detrended": lag1(linear_detrend(values)),
+        "rate_lag1": lag1(rate),
+        "acceleration_lag1": lag1(acceleration),
+        "rate_rms": rms(rate),
+        "acceleration_rms": rms(acceleration),
+    }
+
+
+def quantile_summary(samples: list[float]) -> dict:
+    array = np.asarray(samples, dtype=float)
+    return {
+        "median": float(np.nanmedian(array)),
+        "q025": float(np.nanquantile(array, 0.025)),
+        "q975": float(np.nanquantile(array, 0.975)),
+    }
+
+
+def summarize_window(times: np.ndarray, values: np.ndarray, seed_base: int) -> dict:
+    observed = metrics(times, values)
+    global_controls = {key: [] for key in observed}
+    for k in range(N_CONTROLS):
+        rng = np.random.default_rng(seed_base + k)
+        shuffled = values[rng.permutation(values.size)]
+        result = metrics(times, shuffled)
+        for key, value in result.items():
+            global_controls[key].append(value)
+
+    block_controls = {}
+    for block_length in BLOCK_LENGTHS:
+        by_metric = {key: [] for key in observed}
+        for k in range(N_CONTROLS):
+            shuffled = block_shuffle(values, block_length, seed_base + 100_000 * block_length + k)
+            result = metrics(times, shuffled)
+            for key, value in result.items():
+                by_metric[key].append(value)
+        block_controls[str(block_length)] = {
+            key: quantile_summary(samples) for key, samples in by_metric.items()
+        }
+
+    return {
+        "samples": int(values.size),
+        "observed": observed,
+        "global_permutation_controls": {
+            key: quantile_summary(samples) for key, samples in global_controls.items()
+        },
+        "block_permutation_controls": block_controls,
+        "control_warning": (
+            "Block permutation preserves within-block sequences but creates joins "
+            "between blocks; it is a sensitivity control, not an exact null model."
         ),
     }
 
 
 def main() -> None:
     report = {
-        "status": "real_data_order_probe",
+        "status": "exploratory_real_data_order_probe",
         "dataset": "Ridgecrest 2019 HHZ, CLC and RIO",
         "source_repository": "jbackk-lang/TIMDR-Earthquake-Core",
-        "sample_rate_hz": FS,
         "event_index": EVENT_IDX,
-        "control": "200 deterministic permutations per window; amplitude multiset preserved",
-        "windows": {
-            "pre_event": [0, EVENT_IDX],
-            "early_coda": [EVENT_IDX, 12004],
-            "late_coda": [24000, 30000],
-        },
+        "controls_per_condition": N_CONTROLS,
+        "block_lengths_samples": list(BLOCK_LENGTHS),
+        "windows": {name: list(bounds) for name, bounds in WINDOWS.items()},
         "stations": {},
     }
     for station in ("CLC", "RIO"):
-        signal = load_signal(DATA_ROOT / f"{station}_HHZ.csv")
+        times, signal = load_record(DATA_ROOT / f"{station}_HHZ.csv")
         if signal.size != 36001:
             raise ValueError(f"{station}: expected 36001 samples, got {signal.size}")
-        report["stations"][station] = {
-            "pre_event": summarize(signal, 0, EVENT_IDX),
-            "early_coda": summarize(signal, EVENT_IDX, 12004),
-            "late_coda": summarize(signal, 24000, 30000),
+        intervals = np.diff(times)
+        if not np.all(np.isfinite(intervals)) or np.any(intervals <= 0):
+            raise ValueError(f"{station}: timestamps must be finite and strictly increasing")
+        station_report = {
+            "samples": int(signal.size),
+            "time_start": float(times[0]),
+            "time_end": float(times[-1]),
+            "interval_min": float(intervals.min()),
+            "interval_max": float(intervals.max()),
+            "windows": {},
         }
-    print(json.dumps(report, indent=2, sort_keys=True))
+        for index, (name, (start, stop)) in enumerate(WINDOWS.items()):
+            station_report["windows"][name] = summarize_window(
+                times[start:stop], signal[start:stop],
+                seed_base=20261222 + (0 if station == "CLC" else 10_000_000) + index * 1_000_000,
+            )
+        report["stations"][station] = station_report
+    print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
 
 
 if __name__ == "__main__":
