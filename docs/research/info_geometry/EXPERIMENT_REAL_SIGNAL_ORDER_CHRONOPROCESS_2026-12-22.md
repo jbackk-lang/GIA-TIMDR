@@ -124,3 +124,12 @@ W tej sesji obliczenia permutacyjne wykonano na odczytanych danych CSV. Nie uda�
 - Implementacja: `TIMDR-Time-Formalism/timdr_time/chronoprocess.py`
 - Testy: `TIMDR-Time-Formalism/tests/test_chronoprocess.py`
 - Skrypt: `experiments/chronoprocess/real_signal_order_probe.py`
+
+
+## 9. Powiązanie ze sprawdzającymi 15–20 i ograniczeniem brzegowym
+
+Sprawdzające 15–16 pokazały, że relacje propagacyjne mogą ograniczać geometrię, ale nieznane prawo propagacji może mieszać się z geometrią. Sprawdzający 17 dotyczył bogatszego porządku przyczynowego, a 18–20 wykazały, że dane brzegowe mogą nie identyfikować całego wnętrza.
+
+Obecny eksperyment nie rozwiązuje problemu niejednoznaczności brzegowej. Pokazuje natomiast, że poza statycznym zestawem amplitud można mierzyć dodatkową własność: uporządkowaną dynamikę sygnału. W przyszłym badaniu taka informacja mogłaby być niezależnym kanałem ograniczającym zbiór dopuszczalnych modeli wnętrza, ale dopiero po wykazaniu związku między konkretną cechą przebiegu a modelem propagacji/geometrii.
+
+Nie badano tutaj zachowania ani odtwarzania śladów informacji. Szczegółowy problem pamięci informacji pozostaje poza zakresem tej próby, zgodnie z decyzją o odłożeniu go na osobną analizę.
