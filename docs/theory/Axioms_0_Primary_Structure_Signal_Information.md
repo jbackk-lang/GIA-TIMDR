@@ -199,6 +199,138 @@ odczytana jako informacja.
 - Nie zmieniać operatorów ani wyników testów istniejących gałęzi bez
   osobnych testów regresyjnych i walidacji.
 
+
+## Uzupełnienie po sprawdzających 1–7 (2026-12-22)
+
+Poniższe ustalenia doprecyzowują A3–A7 i A9. Są wynikami analizy logicznej
+przypadków granicznych, a nie osobnymi dowodami fizycznymi ani nowymi
+aksjomatami empirycznie potwierdzonymi.
+
+### U1 — Stan, różnica, zmiana i następstwo
+
+Należy rozdzielić:
+- stan struktury \(q\);
+- różnicę między stanami \(\Delta(q_a,q_b)\), która sama nie przesądza
+  jeszcze o kierunku czasowym;
+- zmianę, czyli przejście między stanami powiązane z następstwem zdarzeń;
+- rejestrację, czyli fizyczny skutek przejścia zachowany w określonym
+  układzie.
+
+Schematycznie:
+\[
+q_a\xrightarrow{\chi}q_b,\qquad e_a\prec e_b.
+\]
+Nie należy zakładać, że różnica, zmiana, rejestracja i odczyt są tym samym
+zdarzeniem lub pojęciem.
+
+### U2 — Rejestracja, zachowanie śladu i odczyt są odrębne
+
+Fizyczna rejestracja może nastąpić bez jednoczesnego odczytu. Ślad może
+być zachowany przez pewien przedział procesu, a odczyt może nastąpić
+później. Odczyt nie tworzy wstecznie pierwotnego zdarzenia ani jego
+śladu.
+
+Brak trwałego śladu w jednym badanym układzie nie dowodzi, że zmiana
+nie zaszła. Może natomiast oznaczać, że z tego układu nie da się jej
+później odtworzyć. Ślad może być zachowany w innym elemencie układu lub
+otoczenia; nie wymaga świadomego ani zewnętrznego obserwatora.
+
+### U3 — Zachowanie rozróżnialności przy transformacji
+
+Niech \(F\) będzie fizycznym przekształceniem nośnika/śladu. Zachowanie
+konkretnej różnicy wymaga, aby rozróżnienie istotne przed transformacją
+pozostało rozróżnialne po niej:
+\[
+r_a\not\sim_{\mathcal O}r_b
+\quad\Rightarrow\quad
+F(r_a)\not\sim_{\mathcal O'}F(r_b).
+\]
+Procedury \(\mathcal O\) i \(\mathcal O'\) mogą być różne, jeżeli
+zmienił się sposób odczytu. Transformacja może zachować, częściowo
+zatrzeć albo całkowicie zatrzeć określone rozróżnienia. Nie wolno
+zakładać automatycznej ani całkowitej konserwacji informacji.
+
+### U4 — Przekazywanie pośrednie i nowe lokalne różnice
+
+Łańcuch oddziaływań
+\[
+A\rightarrow B\rightarrow C\rightarrow D
+\]
+może przekazać rozróżnienie pochodzące ze źródła A bez bezpośredniego
+oddziaływania A z D. Warunkiem jest zachowanie rozróżnialności na
+kolejnych etapach względem określonego odczytu. Każde oddziaływanie
+może równocześnie wywołać nowe lokalne zmiany. Należy więc rozdzielać
+pochodzenie rozróżnienia, jego kolejne fizyczne realizacje i lokalne
+skutki transmisji.
+
+### U5 — Czas, propagacja i porządek zdarzeń
+
+Lokalny indeks próbek nie jest pełną definicją czasu fizycznego.
+W opisie wielu układów trzeba odróżniać lokalne uporządkowanie zdarzeń,
+mierzone odstępy czasu, geometrię propagacji oraz relację przyczynową.
+Relacja przyczynowa jest co do zasady porządkiem częściowym: nie musi
+ustalać kolejności każdej pary zdarzeń. Nie wolno jednak odwracać
+następstwa przyczynowego. Różne czasy rejestracji tego samego źródłowego
+zdarzenia mogą wynikać z różnych dróg propagacji.
+
+Dla porównania dróg w tym samym układzie odniesienia i propagacji
+w próżni obowiązuje szczególny przypadek:
+\[
+\Delta t=\frac{\Delta L}{c}.
+\]
+Nie jest to uniwersalna definicja czasu ani dowód, że czas jest wyłącznie
+drogą fotonu.
+
+### U6 — Sprawdzian historii o identycznym stanie końcowym
+
+Rozważmy dwa przebiegi:
+\[
+H_1:q_0\rightarrow q_1\rightarrow q_f,
+\qquad
+H_2:q_0\rightarrow q_f.
+\]
+Jeżeli po zakończeniu oba przebiegi mają identyczny stan końcowy
+rozpatrywanego układu, a żaden inny fizyczny element nie zachował śladu
+różnicy, to z samego stanu końcowego nie da się odtworzyć, który
+przebieg zaszedł. Historia procesu nie jest automatycznie zakodowana
+w samym upływie czasu.
+
+Jeżeli jednak w otoczeniu, innym układzie lub nośniku pozostał
+rozróżnialny ślad, przebiegi mogą nadal być odróżnialne jako całość.
+Dlatego test musi określać granice badanego układu: „brak śladu” w
+jednym podukładzie nie oznacza braku śladu w całej rzeczywistości.
+
+**Wynik sprawdzającego 7:** sam fakt, że dwa procesy zaszły w różnej
+historii czasowej, nie gwarantuje zachowania informacji o tej różnicy.
+Czasowe następstwo porządkuje zdarzenia, ale nie jest samo przez się
+pamięcią fizyczną. Zachowanie historii wymaga fizycznego śladu lub
+innego stanu, który zachowuje rozróżnienie.
+
+### U7 — Status pojęcia informacji
+
+Na potrzeby dalszej formalizacji należy jawnie wskazywać, o którym
+poziomie mowa:
+1. **różnica fizyczna** — rozróżnienie między stanami rzeczywistości;
+2. **rejestracja fizyczna** — powstanie skutku/śladu tej różnicy;
+3. **zachowana rozróżnialność** — ślad nadal pozwala odróżnić rozważane
+   przebiegi;
+4. **informacja dostępna względem procedury** — rozróżnienie może
+   zostać wykazane przez określoną procedurę odczytu;
+5. **odczyt/interpretacja** — faktyczne zastosowanie procedury.
+
+Nie należy utożsamiać tych poziomów. W szczególności nie należy
+twierdzić, że każda zmiana automatycznie daje informację możliwą do
+odczytania, ani że informacja wymaga świadomego odbiorcy.
+
+### Otwarte pytanie ontologiczne
+
+Dotychczasowe testy nie rozstrzygają jeszcze w pełni, czy w nadrzędnym
+języku TIMDR określenie „czas rejestruje zmianę” ma oznaczać wyłącznie
+porządek następstwa, czy również głębszy mechanizm fizyczny, w którym
+następstwo zmian jest utrwalane przez relacje i oddziaływania struktury.
+Nie należy rozstrzygać tej kwestii samą definicją. Wymaga ona osobnego
+wyprowadzenia i testu fizycznego.
+
 ## Konkluzja
 
 W nadrzędnym ujęciu TIMDR rzeczywistość ma strukturę; geometria opisuje
