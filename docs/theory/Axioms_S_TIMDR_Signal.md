@@ -1,13 +1,16 @@
 # Axioms S — Aksjomaty sygnałowego TIMDR-Math-Formalism
 
 **To NIE jest rozszerzenie [`Axioms_K_TIMDR.md`](./Axioms_K_TIMDR.md).**
-To równoległy, niezależny zestaw aksjomatów dla **sygnałowej** gałęzi
+To odrębny zestaw aksjomatów domenowych dla **sygnałowej** gałęzi
 TIMDR (`timdr-signal-framework`, `TIMDR-Math-Formalism`) — inny operator
 rezonansu (koincydencja progów w czasie, nie wyrównanie częstotliwość/
 faza/amplituda), inna domena (dyskretne szeregi czasowe i statystyczne
-testy hipotez, nie topologia/modalności falowe). Tam, gdzie oba zestawy
-używają tego samego słowa ("rezonans", "skręt"), oznaczają **różne
-obiekty matematyczne** — patrz
+testy hipotez, nie topologia/modalności falowe). Odrębność formalna
+M/S i K nie oznacza ontologicznej niezależności: obie gałęzie są
+projekcjami szerszego ujęcia z
+[`Axioms_0_Primary_Structure_Signal_Information.md`](./Axioms_0_Primary_Structure_Signal_Information.md).
+Tam, gdzie oba zestawy używają tego samego słowa ("rezonans", "skręt"),
+oznaczają **różne obiekty matematyczne** — patrz
 [`Resonance_M_Operator_Empiryczny.md`](./Resonance_M_Operator_Empiryczny.md)
 sekcja 0 i [`../GLOSSARY_EN_PL.md`](../GLOSSARY_EN_PL.md) po pełne
 rozgraniczenie.
