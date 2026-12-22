@@ -189,3 +189,19 @@ Walidacja wymaga skończonego, ściśle rosnącego T oraz skończonego sygnału 
 W repozytorium GIA-TIMDR zapisano eksperyment permutacyjny na dwóch zapisach HHZ Ridgecrest 2019 (CLC i RIO). We wszystkich sześciu oknach rzeczywista kolejność próbek miała autokorelację opóźnienia 1 znacznie większą niż 200 permutacji zachowujących multizbiór amplitud; RMS pierwszej różnicy był również mniejszy niż w permutacjach. Wynik pokazuje, że kolejność próbek niesie mierzalną strukturę dynamiczną. Nie identyfikuje jej fizycznego źródła i nie dowodzi krzywizny ani rekonstrukcji geometrii.
 
 Pełne wyniki, ograniczenia i procedura powtórzenia: [eksperyment na danych sejsmicznych](../research/info_geometry/EXPERIMENT_REAL_SIGNAL_ORDER_CHRONOPROCESS_2026-12-22.md).
+
+
+## 8. Korekta interpretacji projekcji i rozszerzona analiza sygnału
+
+Odrębność formalna rzutów M/S, G i K oznacza, że mają one różne typy obiektów, operatory i warunki poprawności. **Nie oznacza ontologicznego odizolowania gałęzi ani zakazu istnienia relacji między opisywanymi procesami.** Każde przejście między reprezentacjami musi być jednak jawne, określone matematycznie i osobno zwalidowane. Chronoproces nie utożsamia operatorów tylko dlatego, że występują w jednym modelu.
+
+W rozszerzeniu pomiarowym należy rozróżniać:
+- (x(T)) — zarejestrowany przebieg;
+- (x_{rate}) — tempo zmian mierzone względem rzeczywistych odstępów T;
+- (x_{acceleration}) — zmianę tempa między środkami kolejnych przedziałów.
+
+Eksperyment Ridgecrest wykazał, że te trzy poziomy mogą mieć różne charakterystyki autokorelacyjne. Nie wolno ich sprowadzać do jednej „miary informacji” ani automatycznie utożsamiać z krzywizną lub geometrią ośrodka.
+
+Globalne permutowanie próbek jest wyłącznie kontrolą kontrastującą oryginalną kolejność z losowym tasowaniem. Nie uzasadnia formalnego p-value dla silnie autokorelacyjnych danych. Kontrole blokowe i detrendowanie wskazują, że obserwacja zależności od kolejności jest odporna na część prostych zmian kontroli, ale nadal wymaga testów na innych zdarzeniach, stacjach, pasmach i odpowiedziach instrumentów.
+
+**Aktualny status:** nowa analiza jest eksploracyjna; kod eksperymentu został rozszerzony, ale nie deklaruje się wykonania nowego skryptu ani kompletu testów Python w tej sesji. Szczegóły i tabele: [raport rozszerzonego eksperymentu](../research/info_geometry/EXPERIMENT_REAL_SIGNAL_ORDER_CHRONOPROCESS_2026-12-22.md).
