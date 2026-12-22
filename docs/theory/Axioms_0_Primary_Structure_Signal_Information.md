@@ -1,0 +1,210 @@
+# Aksjomaty nadrzędne TIMDR — struktura, geometria, sygnał, czas i informacja
+
+**Status: warstwa fundamentów / propozycja formalna do dalszej walidacji.**
+Dokument porządkuje relacje nadrzędne dla gałęzi M/S, G i K. Nie zastępuje
+ich aksjomatów domenowych, nie zmienia automatycznie kodu i nie ogłasza
+hipotez fizycznych jako ustalonych praw.
+
+## 0. Cel i hierarchia
+
+TIMDR rozróżnia:
+- **strukturę rzeczywistości** — to, co istnieje i ma relacje;
+- **geometrię** — opis relacji i form zaistniałej struktury;
+- **liczby** — zapis ilościowy relacji geometrycznych i wyników pomiaru;
+- **sygnał** — fizyczne zaistnienie, stan lub zmianę rozpatrywaną jako przejaw struktury;
+- **informację** — rozróżnialną zmianę/treść uzyskiwaną z następstwa stanów, nie osobną strukturę rzeczywistości.
+
+Roboczy porządek wyprowadzania:
+\[
+\text{struktura}\;\longrightarrow\;\text{relacje geometryczne}
+\;\longrightarrow\;\text{ruch i zmiana}
+\;\longrightarrow\;\text{przejawy sygnałowe}
+\;\longrightarrow\;\text{następstwo czasowe}
+\;\longrightarrow\;\text{informacja}.
+\]
+Liczby są narzędziem opisu/pomiaru relacji i zmian; nie są ich źródłem.
+Schemat wyraża porządek pojęciowy, nie twierdzenie, że każdy etap jest
+osobnym zdarzeniem fizycznym lub że każda relacja musi być liczbowo
+mierzalna.
+
+## A0 — Pierwotność struktury
+
+Rzeczywistość jest rozpatrywana jako istniejąca struktura relacji i
+ograniczeń. Opis matematyczny nie tworzy tej struktury.
+
+**Konsekwencja:** nie należy utożsamiać obiektu rzeczywistego z jego
+współrzędnymi, próbkami, etykietą ani modelem.
+
+## A1 — Pierwotność relacji geometrycznych względem opisu liczbowego
+
+Geometria relacji zaistniałych elementów jest logicznie wcześniejsza
+niż liczbowy zapis tych relacji. Punkt/zdarzenie staje się elementem
+opisu geometrycznego przez relacje z innymi punktami/zdarzeniami;
+pojedynczy punkt bez relacji nie wyznacza jeszcze odcinka ani drogi.
+
+**Konsekwencja:** długość, krzywizna, kąt i droga są wielkościami
+geometrycznymi; liczby przypisane tym wielkościom są ich reprezentacją
+w określonym układzie i jednostkach.
+
+## A2 — Sygnał w sensie nadrzędnym
+
+Każde fizyczne zaistnienie, stan lub zmiana może być rozpatrywane jako
+**przejaw sygnałowy** struktury, jeżeli określono:
+1. stan/zdarzenie źródłowe;
+2. cechę lub relację, która ulega zmianie albo jest przenoszona;
+3. sposób, w jaki ten przejaw może oddziaływać na dalszy układ.
+
+To jest szerokie, ontologiczno-modelowe znaczenie sygnału. Nie oznacza,
+że każdy obiekt jest sygnałem w każdej analizie, że każdy sygnał jest
+falą, ani że każdy odbiornik może go rozpoznać. Sygnał M/S
+\(x:T\to\mathbb R^d\) pozostaje węższą, operacyjną reprezentacją
+pomiarową.
+
+## A3 — Zmiana jako nośnik różnicy
+
+Dla dwóch stanów struktury \(q_a,q_b\) informacyjnie istotna może być
+ich rozróżnialna różnica:
+\[
+\Delta q = q_b\ominus q_a.
+\]
+Symbol \(\ominus\) oznacza tu różnicę właściwą dla modelowanej
+przestrzeni stanów; nie zakłada, że stany zawsze można odejmować
+liczbowo.
+
+Zmiana może powstać wskutek wewnętrznej dynamiki formy, oddziaływania
+z inną formą albo obu mechanizmów jednocześnie. Źródło zmiany i jej
+późniejszy odczyt są odrębnymi rolami, choć mogą występować w jednym
+układzie.
+
+## A4 — Czas jako relacja następstwa zmian
+
+Na poziomie nadrzędnym czas jest rozpatrywany przez relację
+wcześniej/później między zdarzeniami oraz przez geometryczne warunki
+propagacji oddziaływań. Nie jest utożsamiany z samym zbiorem liczb
+użytych do oznaczania próbek.
+
+Chronoproces może używać uporządkowanego zbioru indeksów \(T\), ale
+sam indeks \(T\) nie stanowi jeszcze fizycznej definicji czasu.
+
+## A5 — Hipoteza geometryczno-fotonowa czasu
+
+**Hipoteza robocza TIMDR:** różnica dróg związana z propagacją fotonu
+może stanowić geometryczną podstawę operacyjnego wyznaczania różnicy
+czasowej w określonym układzie odniesienia.
+
+W prostym układzie, w którym porównywane drogi są mierzone w tym samym
+układzie i foton porusza się w próżni:
+\[
+\Delta t = \frac{\Delta L}{c}.
+\]
+To równanie wiąże różnicę długości dróg z różnicą czasu przelotu w
+określonych warunkach. Nie dowodzi, że każda definicja czasu jest po
+prostu różnicą dróg ani że foton ma dodatni czas własny — w OTW/STR
+czas własny wzdłuż idealnej trajektorii światła jest zerowy. Uogólnienie
+tej hipotezy wymaga wskazania zdarzeń, układu odniesienia, geometrii
+propagacji i procedury porównania.
+
+## A6 — Informacja nie jest strukturą
+
+Informacja nie jest dodatkowym obiektem geometrycznym ani strukturą
+własną. W tym ujęciu jest treścią wynikającą z rozróżnialnej zmiany,
+która zostaje zarejestrowana w następstwie procesu.
+
+Zapis ogólny:
+\[
+I_{a\to b}=\mathcal D\big(R(q_a),R(q_b)\big),
+\]
+gdzie \(R\) oznacza stan/rejestrację procesu, a \(\mathcal D\)
+relację rozróżnialności właściwą dla badanego układu. Nie narzuca to
+uniwersalnej metryki informacji ani jednostki liczbowej.
+
+Ważne rozróżnienie:
+- **różnica fizyczna** może istnieć niezależnie od świadomego obserwatora;
+- **rejestracja** oznacza, że następstwo procesu pozostawia rozróżnialny
+  skutek w dalszym stanie układu;
+- **odczyt** jest późniejszą interpretacją lub pomiarem tego skutku.
+
+Czas nie jest tu świadomym odbiornikiem. „Czas rejestruje” jest skrótem
+dla tego, że zmiana ma następstwo i może pozostawić fizyczny ślad w
+kolejnych stanach. Jeśli ślad nie jest zachowany ani rozróżnialny,
+nie wolno twierdzić, że informacja została skutecznie odtworzona.
+
+## A7 — Zasada transmisji i przekształcenia
+
+Jeżeli stan jednego układu oddziałuje na drugi, skutek może zostać
+przeniesiony, przekształcony, wzmocniony, osłabiony lub utracony.
+Informacja nie musi podróżować jako niezmienny przedmiot: może być
+odtwarzana w kolejnych stanach fizycznych.
+
+Nie wynika stąd automatycznie zachowanie informacji. Zachowanie,
+utrata i odwracalność wymagają osobnych warunków dynamiki i modelu
+kanału.
+
+## A8 — Zasada operacyjnego zawężenia
+
+Każda gałąź TIMDR jest określoną projekcją nadrzędnego procesu:
+- **M/S**: mierzalne szeregi i operatory na danych sygnałowych;
+- **G**: wybrane obiekty i operatory geometryczne;
+- **K**: wybrane konfiguracje/modalności i ich relacje.
+
+Gałęzie zachowują odrębne domeny matematyczne. Ich rozdzielenie
+operacyjne nie oznacza, że w rzeczywistości są ontologicznie
+niepowiązane. Most między gałęziami wymaga jawnego odwzorowania i
+własnej walidacji; nie wolno utożsamiać samych nazw operatorów.
+
+## A9 — Warunek uzyskania informacji
+
+Nie każde zaistnienie daje informację dla każdego układu. Informacja
+względem określonej procedury występuje wtedy, gdy:
+1. istnieją co najmniej dwa możliwe stany/przebiegi;
+2. różnią się w cesze istotnej dla tej procedury;
+3. różnica pozostawia rozróżnialny skutek w następnym stanie lub
+   rejestrze;
+4. sposób rozróżnienia i ograniczenia pomiaru są jawne.
+
+To nie ogranicza istnienia fizycznych różnic do obserwatora. Ogranicza
+jedynie twierdzenie, że dana różnica została zarejestrowana lub
+odczytana jako informacja.
+
+## Konsekwencje dla istniejących dokumentów
+
+1. Aksjomaty S, G i K pozostają aksjomatami domenowymi, a nie trzema
+   konkurencyjnymi definicjami całej rzeczywistości.
+2. Sygnał \(x:T\to\mathbb R^d\) z Aksjomatu S1 jest szczególnym
+   przypadkiem reprezentacji sygnałowej, nie definicją każdego
+   możliwego przejawu fizycznego.
+3. Rozdział G od M/S w G6 należy czytać jako rozdział typów obiektów i
+   operatorów w aktualnym formalizmie, nie jako zakaz nadrzędnego
+   powiązania geometrycznych zaistnień z sygnałami.
+4. Chronoproces \(\Xi=(T,x,\Gamma,\varphi)\) pozostaje istniejącym
+   mostem formalnym trzech projekcji. Nie jest jeszcze pełną
+   implementacją aksjomatów A0-A9 ani fizyczną teorią czasu.
+5. Hipoteza A5 wymaga osobnego wyprowadzenia i testów; nie wolno
+   przedstawiać jej jako już dowiedzionej definicji czasu.
+6. Dotychczasowe wyniki empiryczne i statusy gałęzi nie ulegają zmianie
+   przez samo przyjęcie tej warstwy nadrzędnej.
+
+## Otwarte zadania formalne
+
+- Zdefiniować klasę struktur \(\mathcal S\), relacje i dopuszczalne
+  transformacje bez zakładania z góry współrzędnych liczbowych.
+- Zdefiniować warunki, w których geometria jest wyprowadzana z relacji
+  zdarzeń, a nie jedynie narzucona jako gotowa przestrzeń.
+- Uściślić „rejestrację przez następstwo” jako relację stanów i pamięci
+  fizycznej, bez traktowania czasu jako dosłownego urządzenia.
+- Wyprowadzić szczególną postać A5 dla konkretnych układów fotonowych
+  i porównać ją z relatywistyczną definicją czasu.
+- Zbudować jawne odwzorowania z modelu nadrzędnego do M/S, G i K oraz
+  sprawdzić, które dotychczasowe operatory są zachowane.
+- Nie zmieniać operatorów ani wyników testów istniejących gałęzi bez
+  osobnych testów regresyjnych i walidacji.
+
+## Konkluzja
+
+W nadrzędnym ujęciu TIMDR rzeczywistość ma strukturę; geometria opisuje
+relacje tej struktury; liczby opisują wielkości geometryczne; sygnał
+jest fizycznym przejawem zaistnienia lub zmiany; czas porządkuje
+następstwo i może być badany przez geometrię propagacji; informacja
+jest rozróżnialną zmianą zarejestrowaną w następstwie procesu. Informacja
+nie otrzymuje własnej struktury — strukturę ma rzeczywistość, a
+informacja jest treścią, którą jej zmiany udostępniają.
