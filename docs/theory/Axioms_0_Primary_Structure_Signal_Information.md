@@ -254,6 +254,88 @@ ruchu w gotowej przestrzeni. Najpierw należy określić, czy zmiana
 dotyczy elementów w geometrii, czy samej organizacji relacji
 konstytuujących geometrię.
 
+
+## U10 — Wyłanianie się geometrii z dynamiki oddziaływań
+
+Sprawdzający 11 badał, czy organizacja geometryczna może powstać bez
+założenia z góry stałej sieci sąsiedztwa. Wynik należy rozumieć
+warunkowo: dynamika oddziaływań może wytwarzać i utrwalać relacje,
+z których następnie wyprowadza się określone własności geometryczne.
+Nie oznacza to, że dowolna dynamika automatycznie tworzy geometrię ani
+że geometria powstaje z absolutnego braku struktury. Elementy, ich
+stany i zdarzenia oddziaływania są już składnikami rozpatrywanej
+rzeczywistości.
+
+### A11 — Warunkowe wyłanianie geometrii przez organizację dynamiczną
+
+Jeżeli proces oddziaływań między elementami struktury wytwarza
+rozróżnialną i dostatecznie stabilną organizację relacji, to dla klasy
+takich procesów można wyprowadzić geometrię odpowiadającą tej
+organizacji.
+
+Schemat:
+\[
+(V,\mathcal E_{\leq t})\xrightarrow{\;\Psi\;}R_t
+\xrightarrow{\;\Phi\;}G_t,
+\]
+gdzie:
+- \(V\) jest zbiorem rozpatrywanych elementów;
+- \(\mathcal E_{\leq t}\) jest historią oddziaływań do chwili/etapu
+  \(t\), bez zakładania uprzedniej stałej sieci sąsiedztwa;
+- \(\Psi\) jest regułą wydobywania lub utrwalania relacji z historii
+  oddziaływań;
+- \(R_t\) jest relacyjną organizacją uzyskaną dla danego etapu;
+- \(\Phi\) jest regułą wyprowadzania określonej geometrii;
+- \(G_t\) jest geometrią wynikającą z tej organizacji.
+
+Reguły \(\Psi\) i \(\Phi\) muszą być jawnie określone dla badanej
+klasy struktur. Stabilność relacji wymaga wskazania kryterium, np.
+odporności na zakłócenia, utrzymywania się przez określony zakres
+procesu albo powtarzalności w niezależnych realizacjach. Nie wolno
+utożsamiać samej częstości wystąpień z fizyczną trwałością bez
+uzasadnienia.
+
+A11 nie zakłada, że każda wyłoniona geometria jest metryczna,
+ciągła, euklidesowa ani fizycznie przestrzenna. Każda z tych własności
+wymaga osobnych warunków i testów.
+
+### Próby i kontrole
+
+**Próba 1 — powtarzalne oddziaływania.** Kolejne zdarzenia mogą
+utrwalać powtarzalne relacje między elementami. Jeżeli przyjęta reguła
+\(\Psi\) uznaje te relacje za stabilne, można z nich zbudować np.
+graf relacji. Otrzymuje się geometrię kombinatoryczną, niekoniecznie
+metrykę fizyczną.
+
+**Próba 2 — oddziaływania zmienne i nietrwałe.** Jeżeli relacje
+zmieniają się bez stabilnego wzorca, określona procedura może nie
+wyznaczyć trwałej organizacji geometrycznej. Nie dowodzi to braku
+jakiejkolwiek geometrii rzeczywistości; oznacza, że zastosowana reguła
+wyprowadzania nie uzyskała stabilnego obiektu.
+
+**Próba 3 — oddziaływanie jednakowe lub pełne.** Jeżeli każdy element
+oddziałuje z każdym w nierozróżnialny sposób, powstaje relacja pełna,
+ale sama taka relacja nie wyznacza jednoznacznie odległości, wymiaru
+ani osadzenia przestrzennego.
+
+**Próba 4 — rekonfiguracja bez przestrzeni tła.** Relacje mogą
+powstawać lub zmieniać się bez opisywania elementów jako poruszających
+się w uprzednio założonej przestrzeni. Jest to zmiana organizacji
+konstytuującej wyprowadzaną geometrię, a nie automatycznie ruch w
+zewnętrznej przestrzeni.
+
+### Wynik U10
+
+Geometria może być wyprowadzana z organizacji relacji wytworzonej
+przez dynamikę oddziaływań. Jest to mechanizm warunkowy: wymaga
+określenia elementów, historii zdarzeń, reguły identyfikacji relacji,
+kryterium ich stabilności oraz reguły konstrukcji geometrii.
+
+Test nie dowodzi, że fizyczna przestrzeń naszego świata powstała w ten
+sposób. Nie rozstrzyga też, czy otrzymana geometria jest jednoznaczna.
+To pozostaje przedmiotem następnego sprawdzającego.
+
+
 ## Konsekwencje dla istniejących dokumentów
 
 1. Aksjomaty S, G i K pozostają aksjomatami domenowymi, a nie trzema
