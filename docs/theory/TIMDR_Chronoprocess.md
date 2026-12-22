@@ -32,10 +32,12 @@ nich. Chronoproces:
   φ: T → (f,φ,A)       -- gałąź K
 ```
 
-**Żadnej identyfikacji między rzutami.** Chronoproces nie twierdzi, że
-"czas" jest tym samym obiektem matematycznym w M/S, G i K — to byłby
-dokładnie błąd, przed którym chronią `TIMDR_Branch_Specification.md` i
-`TIMDR_Twists.md`. Kod: `TIMDR-Time-Formalism/timdr_time/chronoprocess.py`
+**Brak automatycznej identyfikacji operatorów między rzutami.**
+Chronoproces nie zakłada, że "czas" jest tym samym obiektem
+matematycznym w M/S, G i K. To rozróżnienie typów i operatorów nie
+oznacza ontologicznego odizolowania gałęzi. Jawne odwzorowania między
+reprezentacjami są dopuszczalne, ale wymagają definicji i walidacji.
+Kod: `TIMDR-Time-Formalism/timdr_time/chronoprocess.py`
 — trzy oddzielne metody dostępowe, zero logiki spinającej wyniki jednej
 gałęzi z drugą (jedyny, jawnie wyodrębniony wyjątek: §5 niżej).
 
@@ -103,7 +105,7 @@ to jest pierwsza.
 
 **Kod:** `TIMDR-Modal-Formalism/timdr_modal/phase_sync.py`.
 
-## 5. Most Fouriera M/S↔K — jedyny wyjątek od nieredukowalności
+## 5. Most Fouriera M/S↔K — jawne odwzorowanie między reprezentacjami
 
 Most Fouriera łączy reprezentację sygnału w dziedzinie czasu
 `x(t)` z reprezentacją częstotliwościową przez modalności `(f,φ,A)`.
@@ -156,7 +158,7 @@ ani empirycznej skuteczności formalizmów poza zakresem testów.
 ## Powiązane
 
 - [`TIMDR_Branch_Specification.md`](TIMDR_Branch_Specification.md) —
-  zasada nieredukowalności, którą ta konstrukcja respektuje.
+  zasada odrębności formalizmów i wymóg jawnego definiowania mostów.
 - [`TIMDR_Twists.md`](TIMDR_Twists.md) — dyscyplina "to samo słowo,
   inny obiekt", ten sam duch co §1 powyżej.
 - [`Axioms_S_TIMDR_Signal.md`](Axioms_S_TIMDR_Signal.md),
