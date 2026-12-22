@@ -677,3 +677,106 @@ identyfikowalności są jawne i poddane testom.
 
 **Granica wyniku:** powyższe prace potwierdzają istnienie i matematyczną wykonalność określonych rekonstrukcji odwrotnych. Nie dowodzą aksjomatów TIMDR, nie potwierdzają hipotezy A5 w jej najszerszej postaci i nie oznaczają, że przeprowadzono już eksperyment na danych TIMDR.
 
+
+
+## U12 — Niejednoznaczność geometrii wnętrza przy identycznych relacjach brzegowych (sprawdzający 20)
+
+### Pytanie
+
+Czy dwie geometrie wnętrza mogą mieć identyczne dane brzegowe, a jednocześnie różnić się krzywizną? Czy porównanie z geometrią idealną pozwala tę różnicę wykryć?
+
+### Próba 1 — zmiana geometrii w obszarze niewidocznym dla minimalnych dróg brzegowych
+
+Rozważmy zwarty obszar z brzegiem i metrykę, dla której istnieje część wnętrza omijana przez wszystkie minimalizujące geodezyjne łączące pary punktów brzegowych. Zmieniamy metrykę wyłącznie w takim ukrytym obszarze, pozostawiając ją bez zmian przy wszystkich drogach realizujących odległości brzegowe.
+
+Wtedy funkcja odległości brzegowej może pozostać dokładnie taka sama, mimo że metryka, a z nią krzywizna w zmienionym obszarze, jest inna. Jest to jawny mechanizm niejednoznaczności, a nie tylko brak dokładności pomiaru.
+
+**Wynik:** identyczne odległości między wszystkimi parami punktów brzegu nie muszą wyznaczać geometrii całego wnętrza. Brzeg nie ujawnia automatycznie obszarów, przez które nie przebiegają obserwowane drogi minimalne.
+
+### Próba 2 — niejednoznaczność współrzędnych a rzeczywista różnica geometrii
+
+Istnieje również naturalna swoboda opisu: jeśli przekształcimy metrykę dyfeomorfizmem, który pozostawia każdy punkt brzegu na miejscu, otrzymamy ten sam zestaw odległości brzegowych. Nie jest to jednak przykład dwóch fizycznie różnych geometrii w sensie izometrii — są to dwa zapisy tej samej geometrii z zachowaniem brzegu.
+
+Dlatego należy odróżnić:
+- **swobodę cechowania/opisu:** różne reprezentacje równoważne przez izometrię identyczną na brzegu;
+- **rzeczywistą nieidentyfikowalność wnętrza:** metryki nieizometryczne, które dają te same dane brzegowe, np. wskutek istnienia obszaru niewidocznego dla badanych dróg.
+
+### Próba 3 — kiedy dane brzegowe mogą wystarczyć
+
+Niejednoznaczność nie jest bezwarunkowa. Dla odpowiednio ograniczonych klas geometrii wyniki sztywności brzegowej pokazują, że dane odległościowe mogą wyznaczać metrykę z dokładnością do naturalnej równoważności. Przykładowe założenia obejmują wypukłość brzegu, jednoznaczność geodezyjnych i brak punktów sprzężonych (warunki prostoty); znane twierdzenia obejmują określone klasy i wymiary, a nie dowolne zakrzywione przestrzenie.
+
+Jeżeli minimalizujące geodezyjne nie są jednoznaczne, same odległości brzegowe mogą być niewystarczające. Bogatsze dane soczewkowe (lens data) rejestrują także kierunek i punkt wyjścia geodezyjnej oraz jej długość, lecz również dla nich jednoznaczność wymaga założeń o geometrii i dostępności danych.
+
+### Próba 4 — porównanie z geometrią idealną
+
+Niech (B(G)) oznacza dane uzyskane na brzegu geometrii (G), a (G_0) — model idealny. Różnica
+\[
+\Delta B=B(G)-B(G_0)
+\]
+może wykazać, że obserwowane relacje brzegowe odbiegają od modelu odniesienia. Nie dowodzi jednak sama w sobie, jaka jest krzywizna wnętrza ani gdzie ona występuje.
+
+Jeśli dwie geometrie (G_1,G_2) spełniają
+\[
+B(G_1)=B(G_2),
+\]
+to każda procedura oparta wyłącznie na tych danych brzegowych musi dać dla nich ten sam wynik. Nie rozróżni ich nawet idealny, bezbłędny algorytm. To ograniczenie identyfikowalności danych, a nie niedoskonałość obliczeń.
+
+Porównanie z modelem idealnym jest zatem kontrolą odniesienia, nie dodatkowym źródłem informacji. Aby zinterpretować odchylenie jako krzywiznę, trzeba kontrolować również prawo propagacji, ośrodek, geometrię brzegu, wybór dróg, synchronizację i klasę dopuszczalnych wnętrz.
+
+### Próba 5 — powiązanie z relacjami przyczynowymi i poprzednimi sprawdzającymi
+
+Wynik sprawdzającego 17 dotyczył możliwości wyprowadzania geometrii z bogatej struktury relacji przyczynowych. W czasoprzestrzeniach Lorentzowskich odpowiednio pełny porządek przyczynowy wyznacza geometrię konforemną przy warunkach rozróżnialności; do odzyskania skali potrzebna jest dodatkowa informacja, np. objętość.
+
+Nie wolno jednak przenosić tego twierdzenia automatycznie na ograniczony zbiór relacji brzegowych. Pełny porządek przyczynowy w obszarze i dane dostępne wyłącznie na brzegu to różne zestawy informacji. Brzeg może nie kodować wszystkich relacji wewnętrznych.
+
+Wyniki sprawdzających 18–19 pozostają zgodne z tym rozróżnieniem:
+- relacje przyczynowe mogą wyznaczać geometrię konforemną w określonej klasie czasoprzestrzeni;
+- dane brzegowe mogą wyznaczać geometrię w klasach sztywnych;
+- bez ograniczeń klasy geometrii i pokrycia dróg możliwe są różne wnętrza zgodne z tym samym brzegiem;
+- porównanie z geometrią idealną ujawnia odchylenie danych, ale nie usuwa niejednoznaczności.
+
+### A13 — Ograniczenie identyfikowalności geometrii z danych brzegowych
+
+Dane brzegowe wyznaczają geometrię wnętrza tylko względem jawnie określonej klasy modeli i przy warunkach, które zapewniają identyfikowalność. Jeżeli istnieją dwie geometrie nie równoważne w przyjętym sensie, lecz generujące te same dostępne dane brzegowe, to geometria wnętrza nie jest jednoznacznie odtwarzalna z tego zestawu danych.
+
+Formalnie, dla operatora obserwacji brzegowej (B):
+\[
+B(G_1)=B(G_2),\qquad G_1\not\cong G_2
+\]
+oznacza niejednoznaczność rekonstrukcji w rozważanej klasie modeli.
+
+Wynik negatywny nie oznacza, że wnętrze nie ma geometrii. Oznacza, że przyjęty kanał obserwacji nie rozróżnia wszystkich geometrii zgodnych z danymi.
+
+**Konsekwencja dla TIMDR:** brak możliwości rekonstrukcji z brzegu nie może być utożsamiany z brakiem struktury lub geometrii. Trzeba odróżnić geometrię rzeczywistej struktury od geometrii, którą da się zidentyfikować na podstawie konkretnego zbioru relacji.
+
+### Wniosek łączny po sprawdzających 15–20
+
+1. Z propagacji można wyprowadzać ograniczenia geometryczne bez wcześniejszego podawania odległości, ale wynik zależy od prawa propagacji i jego identyfikowalności.
+2. Przy wspólnej, nieznanej prędkości można w odpowiednim modelu odzyskać kształt do skali; nieznane, zmienne pole prędkości może być nierozdzielne od geometrii.
+3. Relacje przyczynowe mogą wyznaczać geometrię konforemną w odpowiedniej klasie czasoprzestrzeni, ale nie należy utożsamiać pełnej informacji przyczynowej z niepełnymi danymi brzegowymi.
+4. Relacje brzegowe mogą ujawnić zintegrowane własności wnętrza, ale nie zawsze wyznaczają je jednoznacznie.
+5. Geometria idealna jest modelem odniesienia. Różnica względem niej jest obserwacją do wyjaśnienia, nie automatycznym pomiarem krzywizny.
+6. Aby zwiększyć identyfikowalność, można dodać niezależne rodzaje danych: relacje przyczynowe wewnątrz obszaru, dane soczewkowe, pomiary objętościowe, propagację w wielu kierunkach lub obserwacje w kolejnych stanach procesu. Każdy dodatek musi być osobno zdefiniowany i sprawdzony.
+
+### Znaczenie dla Chronoprocesu
+
+Dotychczasowy Chronoproces używa indeksu uporządkowania próbek i nie zawiera kompletnego operatora obserwacji brzegowej ani mechanizmu porównania wielu geometrii wnętrza. Nie wykonano więc rekonstrukcji brzegowej w implementacji TIMDR.
+
+Przyszły protokół powinien rozdzielać:
+- zdarzenia źródłowe i odbiorcze;
+- relacje dostępne na brzegu oraz relacje wewnętrzne;
+- drogę i prawo propagacji;
+- stan ośrodka i geometrię;
+- dane odległościowe, kierunkowe i przyczynowe;
+- klasę modeli dopuszczonych do rekonstrukcji;
+- równoważność modeli oraz obszary niewidoczne dla pomiaru.
+
+Nie należy zastępować brakujących danych brzegowych założeniem o geometrii idealnej. Należy oznaczyć je jako nieidentyfikowalne w danym eksperymencie.
+
+### Podstawa matematyczna
+
+- M. Lassas, V. Sharafutdinov, G. Uhlmann, *Semiglobal boundary rigidity for Riemannian metrics*, 2003 — opisuje niejednoznaczność ogólną, obszary wnętrza niewidoczne dla minimalnych geodezyjnych oraz warunki, w których można uzyskać sztywność.
+- D. Burago, S. Ivanov, *Boundary rigidity and filling volume minimality of metrics close to a flat one* — podaje przykład ukrytej zmiany metryki niewpływającej na odległości brzegowe oraz warunki sztywności dla określonych klas metryk.
+- P. Stefanov, G. Uhlmann, A. Vasy, *Local and global boundary rigidity and the geodesic X-ray transform in the normal gauge*, Annals of Mathematics, 2021 — rozróżnia problem odległości brzegowych i bogatszy problem danych soczewkowych.
+
+**Granica wyniku:** sprawdzający potwierdza matematyczną możliwość niejednoznaczności oraz warunkową możliwość rekonstrukcji. Nie jest to dowód, że rzeczywista czasoprzestrzeń ma ukryte obszary tego rodzaju ani że TIMDR już potrafi je wykrywać.
