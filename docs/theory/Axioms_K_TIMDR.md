@@ -22,7 +22,7 @@ T = (X, \tau) \quad \Rightarrow \quad \text{wszystkie procesy zachodzą w } T
 **EN:** A modal configuration represents a distinguishable state of a system; it is not information as an independent structure.  
 **PL:** Konfiguracja modalna reprezentuje rozróżnialny stan układu; nie jest informacją jako odrębną strukturą.
 
-Konfiguracja \\(I\\) jest reprezentacją stanu/relacji badanego układu w przestrzeni modalnej. W nadrzędnym ujęciu A0-A9 informacja nie jest strukturą ani konfiguracją samą w sobie; jest treścią wynikającą z rozróżnialnej zmiany zarejestrowanej w następstwie procesu. Symbol \\(I\\) w gałęzi K oznacza zatem konfigurację reprezentacyjną, nie ontologiczną definicję informacji.
+Konfiguracja \\(I\\) jest reprezentacją stanu/relacji badanego układu w przestrzeni modalnej. W nadrzędnym ujęciu A0-A9 ([Axioms_0_Primary_Structure_Signal_Information.md](./Axioms_0_Primary_Structure_Signal_Information.md)) informacja nie jest strukturą ani konfiguracją samą w sobie; jest treścią wynikającą z rozróżnialnej zmiany zarejestrowanej w następstwie procesu. Symbol \\(I\\) w gałęzi K oznacza zatem konfigurację reprezentacyjną, nie ontologiczną definicję informacji.
 
 Formalnie:
 
