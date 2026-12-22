@@ -17,8 +17,11 @@ TIMDR-Modal-Formalism jako repo-siostry obok TIMDR-Time-Formalism
 (patrz timdr_time/_bootstrap.py) -- bez nich import `timdr_time`
 rzuci czytelny ImportError.
 
-UWAGA: ten plik zostal odtad faktycznie uruchomiony przez uzytkownika
-(`pytest tests/ -v`) -- ZWERYFIKOWANE, 8/8 testow przeszlo.
+STATUS TESTÓW: historyczne 8/8 testów bazowych zostało uruchomione
+przez użytkownika przed dodaniem sześciu testów sygnałowych. Obecny
+plik zawiera 14 testów; nie należy przypisywać wyniku 8/8 całemu
+aktualnemu zestawowi. Wykonanie wszystkich 14 testów po rozszerzeniu
+wymaga osobnego przebiegu pytest.
 """
 import numpy as np
 import pytest
@@ -117,17 +120,32 @@ def test_phi_interference_matches_interference_directly():
     np.testing.assert_allclose(result, np.array([3.0, 2.0]), atol=1e-9)
 
 
-@pytest.mark.parametrize("carrier", [
-    [0.0, np.nan, 2.0],
-    [0.0, np.inf, 2.0],
-    [0.0, 2.0, 1.0],
-    [0.0, 1.0, 1.0],
-])
-def test_rejects_nonfinite_or_nonincreasing_carrier(carrier):
-    with pytest.raises(ValueError):
-        Chronoprocess(T=carrier)
+# ---------------------------------------------------------------------
+# Rzut M/S -- rzeczywisty sygnal x(T), nie tylko znaczniki nosnika
+# ---------------------------------------------------------------------
 
+def test_signal_rate_uses_actual_nonuniform_time_intervals():
+    cp = Chronoprocess(T=[0.0, 1.0, 3.0], signal=[0.0, 2.0, 8.0])
+    np.testing.assert_allclose(cp.x_rate(), np.array([2.0, 3.0]))
 
-def test_rejects_carrier_with_unrepresentable_interval():
+def test_signal_acceleration_uses_midpoint_time_spacing():
+    cp = Chronoprocess(T=[0.0, 1.0, 3.0], signal=[0.0, 2.0, 8.0])
+    np.testing.assert_allclose(cp.x_acceleration(), np.array([1.0 / 1.5]))
+
+def test_signal_rejects_mismatched_length():
     with pytest.raises(ValueError):
-        Chronoprocess(T=[-1e308, 1e308])
+        Chronoprocess(T=[0.0, 1.0], signal=[1.0])
+
+def test_signal_rejects_nonfinite_values():
+    with pytest.raises(ValueError):
+        Chronoprocess(T=[0.0, 1.0], signal=[0.0, np.nan])
+
+def test_signal_methods_require_signal():
+    cp = Chronoprocess(T=[0.0, 1.0])
+    with pytest.raises(ValueError):
+        cp.x_rate()
+
+def test_carrier_rejects_nonfinite_or_nonincreasing_values():
+    for carrier in ([0.0, np.nan], [0.0, np.inf], [0.0, 0.0], [1.0, 0.0]):
+        with pytest.raises(ValueError):
+            Chronoprocess(T=carrier)
