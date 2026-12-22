@@ -105,6 +105,48 @@ def quantile_summary(samples: list[float]) -> dict:
     }
 
 
+def cross_correlation_at_lag(left: np.ndarray, right: np.ndarray, lag: int) -> float:
+    left_start = max(0, -lag)
+    right_start = max(0, lag)
+    count = min(left.size - left_start, right.size - right_start)
+    a = left[left_start:left_start + count]
+    b = right[right_start:right_start + count]
+    a = a - a.mean()
+    b = b - b.mean()
+    denominator = float(np.sqrt(np.dot(a, a) * np.dot(b, b)))
+    return float(np.dot(a, b) / denominator) if denominator else float("nan")
+
+
+def cross_station_probe(times_a: np.ndarray, signal_a: np.ndarray,
+                        times_b: np.ndarray, signal_b: np.ndarray) -> dict:
+    if signal_a.size != signal_b.size or not np.allclose(times_a, times_b, rtol=0.0, atol=1e-9):
+        raise ValueError("CLC and RIO records must have aligned timestamps for this comparison")
+    result = {}
+    max_lag = int(round(15.0 / float(np.median(np.diff(times_a)))))
+    for name, (start, stop) in WINDOWS.items():
+        a = linear_detrend(signal_a[start:stop])
+        b = linear_detrend(signal_b[start:stop])
+        values = [
+            (cross_correlation_at_lag(a, b, lag), lag)
+            for lag in range(-max_lag, max_lag + 1)
+        ]
+        best = max(values, key=lambda item: item[0])
+        best_abs = max(values, key=lambda item: abs(item[0]))
+        result[name] = {
+            "detrended_zero_lag_correlation": cross_correlation_at_lag(a, b, 0),
+            "maximum_positive_correlation_within_15s": {
+                "correlation": float(best[0]), "lag_samples": int(best[1]),
+                "lag_seconds": float(best[1] * np.median(np.diff(times_a))),
+            },
+            "maximum_absolute_correlation_within_15s": {
+                "correlation": float(best_abs[0]), "lag_samples": int(best_abs[1]),
+                "lag_seconds": float(best_abs[1] * np.median(np.diff(times_a))),
+            },
+            "lag_convention": "corr(CLC[i], RIO[i + lag]); positive lag pairs CLC with later RIO samples",
+        }
+    return result
+
+
 def summarize_window(times: np.ndarray, values: np.ndarray, seed_base: int) -> dict:
     observed = metrics(times, values)
     global_controls = {key: [] for key in observed}
@@ -152,8 +194,10 @@ def main() -> None:
         "windows": {name: list(bounds) for name, bounds in WINDOWS.items()},
         "stations": {},
     }
+    loaded = {}
     for station in ("CLC", "RIO"):
         times, signal = load_record(DATA_ROOT / f"{station}_HHZ.csv")
+        loaded[station] = (times, signal)
         if signal.size != 36001:
             raise ValueError(f"{station}: expected 36001 samples, got {signal.size}")
         intervals = np.diff(times)
@@ -173,6 +217,10 @@ def main() -> None:
                 seed_base=20261222 + (0 if station == "CLC" else 10_000_000) + index * 1_000_000,
             )
         report["stations"][station] = station_report
+    report["cross_station_CLC_RIO"] = cross_station_probe(
+        loaded["CLC"][0], loaded["CLC"][1],
+        loaded["RIO"][0], loaded["RIO"][1],
+    )
     print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
 
 
