@@ -133,3 +133,73 @@ Sprawdzające 15–16 pokazały, że relacje propagacyjne mogą ograniczać geom
 Obecny eksperyment nie rozwiązuje problemu niejednoznaczności brzegowej. Pokazuje natomiast, że poza statycznym zestawem amplitud można mierzyć dodatkową własność: uporządkowaną dynamikę sygnału. W przyszłym badaniu taka informacja mogłaby być niezależnym kanałem ograniczającym zbiór dopuszczalnych modeli wnętrza, ale dopiero po wykazaniu związku między konkretną cechą przebiegu a modelem propagacji/geometrii.
 
 Nie badano tutaj zachowania ani odtwarzania śladów informacji. Szczegółowy problem pamięci informacji pozostaje poza zakresem tej próby, zgodnie z decyzją o odłożeniu go na osobną analizę.
+
+
+## 10. Kontrola rozszerzona: tempo, przyspieszenie i permutacje blokowe
+
+**Dodatkowa analiza:** ponownie pobrano oba pliki CSV i wykorzystano ich rzeczywistą kolumnę czasu. Odstępy są praktycznie równe 0,01 s (różnice rzędu błędu reprezentacji zmiennoprzecinkowej). Obliczenia wykonano niezależnie w środowisku analitycznym na danych źródłowych; nie jest to potwierdzenie uruchomienia nowego skryptu Python.
+
+### 10.1 Autokorelacja trzech poziomów
+
+| Stacja / okno | Sygnał x | Tempo x_rate | Zmiana tempa x_acceleration |
+|---|---:|---:|---:|
+| CLC przed zdarzeniem | 0,953 | −0,235 | −0,430 |
+| CLC wczesna koda | 0,961 | 0,422 | −0,063 |
+| CLC późna koda | 0,918 | 0,075 | −0,285 |
+| RIO przed zdarzeniem | 0,993 | 0,458 | 0,157 |
+| RIO wczesna koda | 0,996 | 0,962 | 0,874 |
+| RIO późna koda | 1,000 | 0,987 | 0,748 |
+
+Autokorelacja jest liczona dla opóźnienia jednej próbki, po odjęciu średniej danej serii. To opis lokalnej zależności, nie miara geometrii ani samodzielny identyfikator mechanizmu fizycznego.
+
+### 10.2 Wrażliwość na liniowy trend
+
+Autokorelacja sygnału przed i po odjęciu dopasowanego trendu liniowego:
+
+| Stacja / okno | Surowy sygnał | Po detrendowaniu liniowym |
+|---|---:|---:|
+| CLC przed zdarzeniem | 0,953 | 0,820 |
+| CLC wczesna koda | 0,961 | 0,960 |
+| CLC późna koda | 0,918 | 0,885 |
+| RIO przed zdarzeniem | 0,993 | 0,993 |
+| RIO wczesna koda | 0,996 | 0,996 |
+| RIO późna koda | 1,000 | 1,000 |
+
+Wniosek kontrolny: część autokorelacji CLC, zwłaszcza przed zdarzeniem, współwystępuje z wolnym trendem. Nie znika jednak cała zależność po detrendowaniu. RIO jest w tych oknach znacznie mniej wrażliwe na usunięcie trendu liniowego. Detrendowanie liniowe nie zastępuje kontroli pasma, instrumentu ani nieliniowego trendu.
+
+### 10.3 Permutacje blokowe
+
+Wykonano po 199 deterministycznych przestawień bloków dla każdej długości od 5 do 200 próbek. W każdym przypadku obserwowana autokorelacja surowego sygnału przekraczała 97,5. percentyl rozkładu kontrolnego, również przy blokach długości 200 próbek.
+
+Przykład dla bloków 25 próbek — przedział 2,5–97,5 percentyla kontroli:
+
+| Stacja / okno | Obserwowane lag-1 | Kontrola blokowa |
+|---|---:|---:|
+| CLC przed zdarzeniem | 0,953 | [0,909; 0,919] |
+| CLC wczesna koda | 0,961 | [0,916; 0,927] |
+| CLC późna koda | 0,918 | [0,882; 0,890] |
+| RIO przed zdarzeniem | 0,993 | [0,948; 0,957] |
+| RIO wczesna koda | 0,996 | [0,948; 0,959] |
+| RIO późna koda | 1,000 | [0,954; 0,966] |
+
+Interpretacja pozostaje ograniczona: przestawianie bloków zachowuje następstwo wewnątrz bloków, ale tworzy nowe granice między blokami. Jest to test wrażliwości na zachowanie krótkich fragmentów, a nie idealny model zerowy. Nie przypisujemy mu klasycznego p-value ani nie traktujemy sześciu okien jako niezależnych replikacji.
+
+### 10.4 Nowe ustalenia robocze
+
+1. **Rozdzielenie poziomów jest konieczne:** autokorelacja sygnału, tempa i zmiany tempa może mieć różny znak i skalę. Jedna liczba opisująca „uporządkowanie sygnału” gubi tę różnicę.
+2. **Zależność jest lokalizacyjnie zróżnicowana:** w badanych oknach RIO zachowuje silną ciągłość tempa i zmiany tempa, której CLC nie wykazuje. To różnica między zapisami, nie dowód, że jej przyczyną jest sama geometria ośrodka.
+3. **Trend może być składnikiem wyniku:** w CLC przed zdarzeniem liniowe detrendowanie obniża lag-1 z 0,953 do 0,820. W przyszłych porównaniach należy raportować surowe i detrendowane serie równolegle.
+4. **Przestawianie blokowe wzmacnia ostrożny wniosek o kolejności:** zależność nie znika po zachowaniu krótkich bloków, ale wynik zależy od długości bloków i artefaktów na ich granicach.
+5. **Pochodne wzmacniają wpływ szumu:** autokorelacja i RMS drugiej różnicy nie są automatycznie „głębszą informacją”. Przed ich interpretacją trzeba sprawdzić pasmo, odpowiedź instrumentu, szum i stabilność względem filtracji.
+
+### 10.5 Korekta wniosku statystycznego
+
+Poprzednie p=1/201 dla globalnego tasowania nie jest traktowane jako wiarygodny poziom istotności dla procesu autokorelacyjnego: globalna permutacja narusza wymienność próbek i usuwa całą lokalną zależność. Wcześniejsze wartości pozostają opisem kontrastu z losowym tasowaniem, lecz nie należy przedstawiać ich jako potwierdzenia formalnej istotności. Kontrole blokowe są analizą wrażliwości, nie zastępują modelu zerowego opartego na jawnej hipotezie.
+
+### 10.6 Konsekwencja dla Chronoprocesu
+
+Nie dodajemy teraz wygładzania ani kolejnych pochodnych do rdzenia. Obecne `x_rate()` i `x_acceleration()` wystarczają do ujawnienia, że poziomy dynamiki zachowują się odmiennie. Następnym krokiem jest operator analityczny/raportujący, który porównuje poziomy na wspólnych przedziałach i jawnie raportuje wrażliwość na trend, próbkowanie oraz filtrację. Nie powinien on ukrywać tych zależności w jednym scalonym wskaźniku.
+
+### 10.7 Status reprodukcji
+
+Zaktualizowano skrypt tak, aby wczytywał rzeczywiste znaczniki czasu, liczył sygnał, tempo i zmianę tempa oraz wykonywał globalne i blokowe kontrole. Skrypt nie został jeszcze uruchomiony w środowisku z repozytoriami siostrzanymi. Testy Pythona rozszerzonego Chronoprocesu również wymagają osobnego przebiegu. Powyższe liczby pochodzą z niezależnego obliczenia na zawartości obu plików CSV, a nie z deklarowanego uruchomienia nowej wersji skryptu.
