@@ -19,7 +19,7 @@ gałęzi z `TIMDR_Branch_Specification.md`.
 
 ## 1. Nośnik T i trzy niezależne rzuty
 
-W świetle warstwy nadrzędnej A0-A9 (Axioms_0_Primary_Structure_Signal_Information.md) należy zachować rozróżnienie: T jest indeksem uporządkowania próbek w implementacji, a nie samą fizyczną naturą czasu. Rzut M/S jest pomiarową reprezentacją przejawów sygnałowych; rzut G opisuje wybrane relacje geometryczne. Ich odrębność typów matematycznych nie oznacza ontologicznego braku związku.
+W świetle warstwy nadrzędnej A0-A13 (Axioms_0_Primary_Structure_Signal_Information.md) należy zachować rozróżnienie: T jest indeksem uporządkowania próbek w implementacji, a nie samą fizyczną naturą czasu. Rzut M/S jest pomiarową reprezentacją przejawów sygnałowych; rzut G opisuje wybrane relacje geometryczne. Ich odrębność typów matematycznych nie oznacza ontologicznego braku związku.
 
 `T` — uporządkowany zbiór chwil (np. znaczniki czasu). To NIE jest
 "czas" żadnej gałęzi — czysty indeks, czytany inaczej przez każdą z
@@ -167,3 +167,25 @@ ani empirycznej skuteczności formalizmów poza zakresem testów.
   oryginalny postulat, który §4 powyżej formalizuje.
 - `GIA-TIMDR/SKILL_timdr-signal-framework.md` §4 — skrót tej
   konstrukcji w formie wzorca wielokrotnego użytku.
+
+
+## 7. Rozszerzenie pomiarowe — dynamika sygnału x(T)
+
+Wersja Chronoprocesu w repozytorium siostrzanym `TIMDR-Time-Formalism` została rozszerzona zgodnie wstecznie o opcjonalny argument `signal`:
+```python
+Chronoprocess(T=sample_times, signal=measured_values)
+```
+
+Nowe operatory:
+- `x_rate()` — pierwsza różnica sygnału podzielona przez rzeczywisty odstęp T;
+- `x_acceleration()` — zmiana szybkości sygnału pomiędzy środkami kolejnych przedziałów.
+
+Walidacja wymaga skończonego, ściśle rosnącego T oraz skończonego sygnału o tej samej liczbie próbek. Dotychczasowe wywołanie `Chronoprocess(T)` i trzy delegacje gałęzi pozostają zachowane.
+
+**Zakres:** to umożliwia Chronoprocesowi analizę zmiany mierzonego sygnału, a nie tylko różnicowania znaczników czasu. Nie zmienia definicji fizycznego czasu, nie łączy automatycznie gałęzi M/S, G i K i nie implementuje rekonstrukcji geometrii brzegowej.
+
+### Kontrola na danych rzeczywistych
+
+W repozytorium GIA-TIMDR zapisano eksperyment permutacyjny na dwóch zapisach HHZ Ridgecrest 2019 (CLC i RIO). We wszystkich sześciu oknach rzeczywista kolejność próbek miała autokorelację opóźnienia 1 znacznie większą niż 200 permutacji zachowujących multizbiór amplitud; RMS pierwszej różnicy był również mniejszy niż w permutacjach. Wynik pokazuje, że kolejność próbek niesie mierzalną strukturę dynamiczną. Nie identyfikuje jej fizycznego źródła i nie dowodzi krzywizny ani rekonstrukcji geometrii.
+
+Pełne wyniki, ograniczenia i procedura powtórzenia: [eksperyment na danych sejsmicznych](../research/info_geometry/EXPERIMENT_REAL_SIGNAL_ORDER_CHRONOPROCESS_2026-12-22.md).
