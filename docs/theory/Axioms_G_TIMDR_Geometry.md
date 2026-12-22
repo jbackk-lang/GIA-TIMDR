@@ -496,28 +496,37 @@ G3d/G6c dla skrętu, stosowany tu do rezonansu).
 
 ---
 
-## Aksjomat G6 — Rozdział gałęzi G od M i K
+## Aksjomat G6 — Rozdział typów matematycznych gałęzi G, M i K
 
-- **(G6a)** Obiekty gałęzi G (trójkąt, powierzchnia, normalne, skręt
-  powierzchniowy, krzywa z węzłami sprzężenia — G5) nie są elementami
-  przestrzeni sygnałów \(x:T\to\mathbb{R}^d\) ani modułów
-  \((f,\phi,A)\).
-- **(G6b)** Operatory gałęzi G (Λ, τ, ρ, J, \(T_S\), \(W_S\),
-  \(\mathcal{R}_G\) — G5) nie są rozszerzeniami ani szczególnymi
-  przypadkami operatorów gałęzi M (anomalia, defekt, skręt sygnałowy,
-  rezonans M) ani gałęzi K (rezonans modalny). W szczególności
-  \(\mathcal{R}_G\) (G5) NIE jest szczególnym przypadkiem rezonansu
-  modalnego z `Axioms_K_TIMDR.md` (Aksjomat 5: wyrównanie
-  częstotliwość/faza modułów \((f,\phi,A)\) na przestrzeni
-  topologicznej \(T=(X,\tau)\)) mimo że oba operują pojęciem
-  "częstości własnej" — domeny są rozłączne (krzywa z węzłami
-  mechanicznymi kontra moduły falowe na przestrzeni topologicznej) i
-  definicje matematyczne różne (układ mechaniczny drugiego rzędu
-  kontra wyrównanie parametrów).
-- **(G6c)** Wspólne słowa ("skręt", "rezonans") oznaczają różne
-  obiekty w gałęziach G, M i K — nie różne poziomy tej samej teorii.
+**Interpretacja skorygowana przez warstwę nadrzędną A0-A9**
+([Axioms_0_Primary_Structure_Signal_Information.md](./Axioms_0_Primary_Structure_Signal_Information.md)):
+G6 rozdziela domeny formalne i operatory, a nie odcina geometrii od
+rzeczywistości sygnałowej. Obiekt geometryczny może być rozpatrywany
+jako fizyczny przejaw struktury w nadrzędnym sensie sygnału, ale nie
+staje się przez to automatycznie szeregiem M/S ani modalnością K.
 
----
+- **(G6a) Rozdział typów.** Obiekty gałęzi G (trójkąt, powierzchnia,
+  normalne, skręt powierzchniowy, krzywa z węzłami sprzężenia — G5)
+  nie są bezpośrednio elementami przestrzeni sygnałów
+  \\(x:T\\to\\mathbb{R}^d\\) ani modułów \\((f,\\phi,A)\\)
+  **w aktualnych formalizmach domenowych**. Ich reprezentacja w M/S
+  lub K wymaga jawnego odwzorowania, pomiaru albo projekcji.
+
+- **(G6b) Rozdział operatorów.** Operatory gałęzi G (Λ, τ, ρ, J,
+  \\(T_S\\), \\(W_S\\), \\(\\mathcal{R}_G\\) — G5) nie są
+  automatycznie rozszerzeniami ani szczególnymi przypadkami operatorów
+  gałęzi M (anomalia, defekt, skręt sygnałowy, rezonans M) ani gałęzi K
+  (rezonans modalny). Każde utożsamienie wymaga osobnego twierdzenia
+  o odwzorowaniu i walidacji. W szczególności \\(\\mathcal{R}_G\\)
+  (G5) NIE jest szczególnym przypadkiem rezonansu modalnego z
+  [Axioms_K_TIMDR.md](./Axioms_K_TIMDR.md) (Aksjomat 5).
+
+- **(G6c) Rozdział nazw nie jest rozdziałem ontologicznym.** Wspólne
+  słowa ("skręt", "rezonans") oznaczają różne obiekty matematyczne w
+  gałęziach G, M i K. Nie wynika z tego, że gałęzie są odrębnymi
+  poziomami rzeczywistości bez wspólnego fundamentu. Ich nadrzędne
+  powiązanie określa warstwa A0-A9; konkretne mosty pozostają
+  zadaniami formalnymi i empirycznymi.
 
 ## Aksjomat G7 — Status gałęzi geometrycznej
 
