@@ -166,6 +166,94 @@ To nie ogranicza istnienia fizycznych różnic do obserwatora. Ogranicza
 jedynie twierdzenie, że dana różnica została zarejestrowana lub
 odczytana jako informacja.
 
+
+## Uzupełnienie po sprawdzającym 8–9 (2026-12-22)
+
+### A10 — Geometria jako organizacja relacji strukturalnych
+
+Geometria TIMDR nie jest tworzona przez liczbowy opis ani nie musi być
+z góry utożsamiana z gotową przestrzenią współrzędnych. Jest wyprowadzana
+z tych relacji zaistniałej struktury, które określają geometryczną
+organizację elementów, np. sąsiedztwo, połączenie, rozdzielenie,
+zawieranie, ciągłość, porządek lub relacje metryczne.
+
+Zmiana takich relacji może zmienić geometrię nawet wtedy, gdy zbiór
+elementów i ich tożsamość pozostają niezmienione. Nie każda dowolna
+relacja między elementami jest jednak relacją geometryczną; potrzebne
+jest jawne wskazanie jej znaczenia i warunków, na których można
+zbudować obiekt geometryczny.
+
+Schematycznie, dla stałego zbioru elementów (V) i zmiennej rodziny
+relacji geometrycznie istotnych (R_t):
+\[
+G_t=\Phi(V,R_t),
+\]
+gdzie \(\Phi\) jest regułą wyprowadzania geometrii, którą trzeba
+zdefiniować dla konkretnej klasy struktur. Zapis nie zakłada, że
+każda relacja automatycznie wyznacza metrykę ani że wynik musi być
+euklidesowy.
+
+Geometria może zatem:
+- istnieć jako organizacja relacji, zanim zachodzi jej dalsza zmiana;
+- zmieniać się wskutek zmiany relacji strukturalnych;
+- ograniczać dopuszczalne dalsze zmiany i ruchy;
+- być opisywana liczbowo dopiero po określeniu odpowiednich miar
+  i procedur pomiarowych.
+
+### U8 — Test zmiany geometrii przy stałych elementach
+
+**Warunek testowy:** zbiór elementów i ich tożsamość pozostają stałe,
+natomiast zmienia się co najmniej jedna relacja uznana wcześniej za
+geometrycznie istotną.
+
+\[
+V_{t_1}=V_{t_2}=V,\qquad R_{t_1}\neq R_{t_2}.
+\]
+
+Jeżeli wyprowadzona geometria zależy od tej relacji, może zachodzić:
+\[
+\Phi(V,R_{t_1})\neq\Phi(V,R_{t_2}).
+\]
+
+**Próba 1 — geometria kombinatoryczna:** dla trzech stałych elementów
+\(A,B,C\) zmiana relacji połączenia z \(A-B, B-C\) na
+\(A-B, B-C, A-C\) zmienia graf relacji. Zmieniają się jego własności
+kombinatoryczne, mimo że nie dodano ani nie usunięto elementów.
+To jest przykład zmiany struktury relacyjnej, nie dowód zmiany
+odległości fizycznych.
+
+**Próba 2 — geometria metryczna:** przy stałym zbiorze punktów i
+stałej relacji sąsiedztwa można zmienić przypisanie odległości między
+nimi. Wtedy zmienia się geometria metryczna bez konieczności zmiany
+tożsamości elementów. Sam przykład formalny nie rozstrzyga, jaki
+mechanizm fizyczny powoduje taką zmianę.
+
+**Próba 3 — relacja niegeometryczna:** zmiana etykiety, nazwy lub
+zewnętrznego opisu elementu nie zmienia geometrii, jeśli nie zmienia
+żadnej relacji geometrycznie istotnej. To kontrola negatywna: nie każda
+zmiana relacji/opisu jest zmianą geometrii.
+
+**Wynik U8:** zmiana geometrii bez zmiany zbioru elementów jest
+matematycznie możliwa, jeśli zmieniają się relacje, z których dana
+geometria jest konstruowana. Nie wynika stąd, że każda taka zmiana
+jest ruchem w przestrzeni fizycznej.
+
+### U9 — Rozróżnienie ruchu i rekonfiguracji strukturalnej
+
+Ruch w geometrii już określonej oznacza zmianę położenia lub relacji
+geometrycznych elementu względem przyjętej struktury odniesienia.
+Rekonfiguracja strukturalna oznacza zmianę samych relacji, z których
+geometria jest wyprowadzana.
+
+Rekonfiguracja może więc zachodzić bez ruchu elementów w uprzednio
+założonej przestrzeni zewnętrznej. Nazywanie jej ruchem wymagałoby
+dodatkowej geometrii tła i nie może być przyjmowane automatycznie.
+
+**Wniosek testu:** TIMDR nie powinien definiować każdej zmiany jako
+ruchu w gotowej przestrzeni. Najpierw należy określić, czy zmiana
+dotyczy elementów w geometrii, czy samej organizacji relacji
+konstytuujących geometrię.
+
 ## Konsekwencje dla istniejących dokumentów
 
 1. Aksjomaty S, G i K pozostają aksjomatami domenowymi, a nie trzema
