@@ -1,10 +1,8 @@
 # Chronoproces Ξ=(T,x,Γ,φ) — most między trzema gałęziami TIMDR
 
-> **Status: konstrukcja formalna z działającym, testowalnym kodem w
-> czterech repo-siostrach — wszystkie cztery mają teraz potwierdzone
-> przez użytkownika przejście testów (patrz §6 niżej). Nie jest to
-> rozszerzenie żadnej gałęzi ani nowy zestaw aksjomatów — żadna z
-> istniejących aksjomatyzacji (Axioms_S/G/K) nie została zmieniona.**
+> **Status: konstrukcja formalna trzech projekcji z działającym, testowalnym kodem w czterech repo-siostrach (patrz §6). Chronoproces pozostaje warstwą operacyjną, a nie pełną implementacją nadrzędnych aksjomatów struktury, geometrii, sygnału i informacji.**
+>
+> **Warstwa nadrzędna:** [Axioms_0_Primary_Structure_Signal_Information.md](./Axioms_0_Primary_Structure_Signal_Information.md) porządkuje założenia i zakres pojęcia sygnału. Nie zmienia definicji T jako indeksu w tym dokumencie.
 
 ## Geneza
 
@@ -20,6 +18,8 @@ tamtej próby — zbudowana tak, żeby nie łamać zasady nieredukowalności
 gałęzi z `TIMDR_Branch_Specification.md`.
 
 ## 1. Nośnik T i trzy niezależne rzuty
+
+W świetle warstwy nadrzędnej A0-A9 (Axioms_0_Primary_Structure_Signal_Information.md) należy zachować rozróżnienie: T jest indeksem uporządkowania próbek w implementacji, a nie samą fizyczną naturą czasu. Rzut M/S jest pomiarową reprezentacją przejawów sygnałowych; rzut G opisuje wybrane relacje geometryczne. Ich odrębność typów matematycznych nie oznacza ontologicznego braku związku.
 
 `T` — uporządkowany zbiór chwil (np. znaczniki czasu). To NIE jest
 "czas" żadnej gałęzi — czysty indeks, czytany inaczej przez każdą z
