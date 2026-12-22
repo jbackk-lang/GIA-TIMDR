@@ -348,7 +348,7 @@ To pozostaje przedmiotem następnego sprawdzającego.
    powiązania geometrycznych zaistnień z sygnałami.
 4. Chronoproces \(\Xi=(T,x,\Gamma,\varphi)\) pozostaje istniejącym
    mostem formalnym trzech projekcji. Nie jest jeszcze pełną
-   implementacją aksjomatów A0-A10 ani fizyczną teorią czasu.
+   implementacją aksjomatów A0-A11 ani fizyczną teorią czasu.
 5. Hipoteza A5 wymaga osobnego wyprowadzenia i testów; nie wolno
    przedstawiać jej jako już dowiedzionej definicji czasu.
 6. Dotychczasowe wyniki empiryczne i statusy gałęzi nie ulegają zmianie
