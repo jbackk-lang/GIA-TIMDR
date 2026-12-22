@@ -19,6 +19,14 @@ tabelę.
 
 ---
 
+## Warstwa nadrzędna — struktura, geometria, sygnał i informacja
+
+Nadrzędne założenia ontologiczne i definicje pojęć zapisano w [Axioms_0_Primary_Structure_Signal_Information.md](./Axioms_0_Primary_Structure_Signal_Information.md). Gałęzie M/S, G i K poniżej są **projekcjami domenowymi** tego szerszego ujęcia, a nie wyczerpującą definicją wszystkich fizycznych przejawów sygnałowych. Rozdzielenie gałęzi oznacza odrębność ich typów matematycznych i operatorów; nie oznacza, że geometria, sygnały i informacja są w rzeczywistości niezależnymi bytami. Każdy most między formalizmami nadal wymaga jawnego odwzorowania i walidacji.
+
+**Hierarchia pojęciowa:** struktura rzeczywistości → relacje geometryczne → ruch/zmiana → przejawy sygnałowe → następstwo czasowe → informacja rozróżnialna i zarejestrowana. Liczby opisują relacje i pomiary; nie ustanawiają ich.
+
+---
+
 ## Gałąź M/S — sygnałowa
 
 - **Domena:** dyskretny szereg czasowy \(x: T \to \mathbb{R}^d\), \(x
