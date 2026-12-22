@@ -10,12 +10,12 @@ aksjomatami źródłowymi, aksjomaty źródłowe wygrywają — ten dokument ma
 być zawsze aktualizowany razem z nimi, nie odwrotnie.
 
 **Zasada nadrzędna (obowiązuje wszystkie trzy gałęzie):** gałęzie NIE są
-rozszerzeniami ani szczególnymi przypadkami siebie nawzajem. Wspólne
-słowo nazywa różne obiekty matematyczne w różnych domenach — nie różne
-poziomy jednej teorii. Ta zasada jest jawnie zakodowana w każdym
-zestawie aksjomatów osobno (Axioms_S nagłówek, Axioms_G Aksjomat G6,
-Axioms_K przez rozdzielność domen) — tutaj jest tylko zebrana w jedną
-tabelę.
+rozszerzeniami ani szczególnymi przypadkami siebie nawzajem na poziomie
+aktualnych operatorów i typów matematycznych. Wspólne słowo może nazywać
+różne obiekty w różnych domenach. Nie oznacza to ontologicznej
+niezależności gałęzi: nadrzędne relacje struktury, geometrii, przejawów
+sygnałowych, następstwa i informacji określa
+[Axioms_0_Primary_Structure_Signal_Information.md](./Axioms_0_Primary_Structure_Signal_Information.md).
 
 ---
 
