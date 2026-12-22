@@ -37,6 +37,8 @@ niżej.
 x : T \rightarrow \mathbb{R}^d, \quad x \in \ell^\infty(T, \mathbb{R}^d)
 \]
 
+**Zakres nadrzędny:** jest to definicja sygnału pomiarowego w gałęzi M/S, nie wyczerpująca definicja sygnału w całej rzeczywistości. Szersze pojęcie fizycznego przejawu/zmiany sygnałowej oraz jego relację do informacji określają A0-A9 w [`Axioms_0_Primary_Structure_Signal_Information.md`](./Axioms_0_Primary_Structure_Signal_Information.md).
+
 `T` dyskretny (np. dni, próbki); ograniczoność jest założeniem
 fizycznym (realne pomiary są zawsze skończone), nie dodatkowym
 warunkiem technicznym.
