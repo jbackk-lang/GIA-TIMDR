@@ -1,31 +1,34 @@
 """
 timdr_time/chronoprocess.py
 
-Chronoproces Xi=(T,x,Gamma,phi): kontener TRZECH NIEZALEZNYCH rzutow
-wspolnego nosnika T na obiekty natywne dla kazdej galezi TIMDR --
+Chronoproces Xi=(T,x,Gamma,phi): kontener TRZECH ODRĘBNYCH FORMALNIE
+rzutow wspolnego nosnika T na obiekty natywne dla galezi TIMDR --
 M/S (chronosignal.tempo/drift, TIMDR-Math-Formalism), G
 (chronocongruence.make_congruence_mesh, TIMDR-Geometry-Formalism), K
 (phase_sync.instantaneous_phase/interference, TIMDR-Modal-Formalism).
 
-ZADNEJ IDENTYFIKACJI miedzy rzutami -- to jest warunek zgodnosci z
-GIA-TIMDR/docs/theory/TIMDR_Branch_Specification.md (nieredukowalnosc
-galezi): Chronoproces NIE twierdzi, ze "czas" jest tym samym obiektem
-matematycznym w M/S, G i K. Kazda metoda ponizej wola WYLACZNIE kod
-juz istniejacy w odpowiednim repo-siostrze -- ten modul NIE dodaje
-zadnej nowej matematyki, tylko orkiestracje trzech juz zbudowanych
-kawalkow.
+RZUTY MAJA ODRĘBNE TYPY I OPERATORY, ale ich formalna odrębność nie
+oznacza ontologicznego odizolowania gałęzi ani braku możliwych relacji
+między nimi. Każde przejście między reprezentacjami wymaga jawnego
+odwzorowania i osobnej walidacji; nie wolno ani utożsamiać operatorów,
+ani z góry wykluczać związku między opisywanymi procesami.
+Chronoproces zachowuje delegacje do repo-siostr, a dodatkowo przyjmuje
+opcjonalny pomiarowy sygnał x(T) i oblicza jego pierwszą oraz drugą
+różnicę względem rzeczywistych odstępów T. To rozszerzenie jest
+operatorem różnicowym na danych pomiarowych, nie nową definicją
+fizycznego czasu ani mechanizmem pamięci informacji.
 
-T (nosnik) jest jedynym polem dzielonym miedzy trzema rzutami -- i
-nawet ono jest uzywane INACZEJ w kazdej galezi:
+T (nośnik) jest wspólnym wejściem, ale jest używany inaczej w każdej
+projekcji formalnej:
   - M/S czyta T jako znaczniki czasu i ROZNICZKUJE je (tempo=diff(T)).
   - G czyta T jako os "t" siatki Gamma(t,s) -- potrzebuje DODATKOWO
     domeny I (s_values), ktora nie pochodzi z T w ogole.
   - K NIE uzywa T do zdefiniowania modalnosci -- modalnosc (f,phi,A)
     jest niezalezna od T; T sluzy tylko jako punkty, w ktorych
     OCENIAMY jej faze/interferencje.
-Ta niejednorodnosc jest ZAMIERZONA, nie niedopatrzeniem -- to jest
-dokladnie to, co "trzy niezalezne rzuty, zero identyfikacji" ma
-znaczyc konkretnie w kodzie. Pelny opis: GIA-TIMDR/docs/theory/
+Ta niejednorodnosc jest zamierzona: metody zachowują różne typy
+matematyczne i kontrakty obliczeniowe. Nie oznacza to ontologicznej
+niezależności gałęzi ani zakazu budowania jawnych, sprawdzalnych mostów. Pelny opis: GIA-TIMDR/docs/theory/
 TIMDR_Chronoprocess.md.
 
 UWAGA O ZALEZNOSCIACH: ten modul wymaga TIMDR-Math-Formalism,
@@ -33,11 +36,11 @@ TIMDR-Geometry-Formalism i TIMDR-Modal-Formalism jako repo-siostry pod
 tym samym katalogiem nadrzednym (patrz _bootstrap.py) -- nie jest
 samodzielny i nie duplikuje ich kodu.
 
-UWAGA O WYKONANIU: napisane bez dostepu do sandboxa bash w tej sesji,
-odtad faktycznie uruchomione przez uzytkownika
-(`pytest tests/test_chronoprocess.py -v`) i ZWERYFIKOWANE -- 8/8
-testow przeszlo, w tym import miedzy trzema repo-siostrami i wszystkie
-trzy delegacje (x_tempo/x_drift, gamma_surface, phi_phase/phi_interference).
+UWAGA O WYKONANIU: historyczna wersja bazowa byla uruchomiona przez
+uzytkownika (8/8 testow). Rozszerzenie signal/x_rate/x_acceleration
+oraz nowe testy dodano pozniej; ich wykonanie w lokalnym srodowisku
+repozytoriow siostrzanych pozostaje do potwierdzenia. Nie traktuj
+historycznego wyniku 8/8 jako wyniku testow po tej zmianie.
 """
 from __future__ import annotations
 
@@ -92,10 +95,14 @@ __all__ = ["Chronoprocess"]
 class Chronoprocess:
     """Xi=(T,x,Gamma,phi) -- patrz naglowek modulu.
 
-    T: wspolny nosnik (np. znaczniki czasu), >= 2 punkty.
+    T: wspólny nośnik (np. znaczniki czasu), >= 2 punkty.
+    signal: opcjonalny, rzeczywisty pomiar x(T), próbka do próbki z T.
+    Projekcje mają odrębne kontrakty; relacje między nimi wymagają
+    jawnych odwzorowań i walidacji, a nie założenia ontologicznej izolacji.
     """
 
     T: np.ndarray
+    signal: np.ndarray | None = None
 
     def __post_init__(self) -> None:
         self.T = np.asarray(self.T, dtype=float)
@@ -109,6 +116,30 @@ class Chronoprocess:
             intervals = np.diff(self.T)
         if not np.all(np.isfinite(intervals)) or np.any(intervals <= 0):
             raise ValueError("T musi miec skonczone, scisle dodatnie odstepy czasu")
+        if self.signal is not None:
+            self.signal = np.asarray(self.signal, dtype=float)
+            if self.signal.ndim != 1 or self.signal.size != self.T.size:
+                raise ValueError("signal musi byc jednowymiarowy i miec tyle probek co T")
+            if not np.all(np.isfinite(self.signal)):
+                raise ValueError("signal musi zawierac wylacznie skonczone wartosci")
+
+    # ------------------------------------------------------------
+    # Rzut M/S -- dynamika rzeczywistego sygnalu na nosniku T
+    # ------------------------------------------------------------
+
+    def x_rate(self) -> np.ndarray:
+        """Pierwsza roznica sygnalu podzielona przez rzeczywisty odstep T."""
+        if self.signal is None:
+            raise ValueError("x_rate wymaga podania signal przy tworzeniu Chronoprocess")
+        return np.diff(self.signal) / np.diff(self.T)
+
+    def x_acceleration(self) -> np.ndarray:
+        """Zmiana predkosci sygnalu na srodkach kolejnych przedzialow T."""
+        if self.signal is None:
+            raise ValueError("x_acceleration wymaga podania signal przy tworzeniu Chronoprocess")
+        rate = self.x_rate()
+        midpoint_intervals = (self.T[2:] - self.T[:-2]) / 2.0
+        return np.diff(rate) / midpoint_intervals
 
     # ------------------------------------------------------------
     # Rzut M/S -- tempo/drift (TIMDR-Math-Formalism.chronosignal)
