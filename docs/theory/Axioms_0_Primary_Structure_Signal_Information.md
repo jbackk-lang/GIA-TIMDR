@@ -510,3 +510,170 @@ następstwo i może być badany przez geometrię propagacji; informacja
 jest rozróżnialną zmianą zarejestrowaną w następstwie procesu. Informacja
 nie otrzymuje własnej struktury — strukturę ma rzeczywistość, a
 informacja jest treścią, którą jej zmiany udostępniają.
+
+
+## Uzupełnienie po sprawdzających 13–14 (2026-12-22)
+
+### U11 — Minimalne warunki wyznaczenia określonej geometrii
+
+Nie istnieje jeden, niezależny od celu zestaw właściwości struktury,
+który wymusza każdą geometrię. Minimalność jest zawsze względna wobec
+klasy geometrii, którą chcemy wyprowadzić, oraz wobec przyjętej
+równoważności modeli.
+
+Należy rozdzielić co najmniej następujące poziomy:
+
+1. **Geometria kombinatoryczna:** elementy oraz jawnie określona
+   relacja incydencji, sąsiedztwa lub połączenia mogą wyznaczyć graf,
+   hipergraf albo kompleks. Nie wyznaczają przez to automatycznie
+   długości fizycznych.
+2. **Topologia:** potrzebna jest struktura sąsiedztw lub rodzina
+   zbiorów otwartych spełniająca aksjomaty topologii. Samo
+   sąsiedztwo w dowolnym grafie nie daje automatycznie topologii
+   przestrzeni fizycznej.
+3. **Geometria metryczna:** potrzebna jest relacja odległości
+   spełniająca warunki metryki albo konstrukcja, która taką metrykę
+   wyprowadza, np. długości krawędzi i reguła najkrótszej drogi.
+4. **Geometria różniczkowa lub euklidesowa:** wymaga dalszej struktury
+   i warunków regularności, wymiaru, lokalności oraz odpowiednich
+   relacji metrycznych/afinicznych. Nie wynika z samego grafu.
+5. **Geometria fizyczna:** wymaga wskazania, jak relacje struktury
+   odpowiadają rzeczywistym procesom i jak to powiązanie jest
+   sprawdzane pomiarowo.
+
+Przykład kontrolny: ten sam graf łańcuchowy może otrzymać różne
+dodatnie długości krawędzi. Zachowuje wtedy tę samą organizację
+kombinatoryczną, ale ma różne metryki ścieżkowe. Z kolei sama zmiana
+nazw elementów bez zmiany relacji nie zmienia geometrii.
+
+Warunek jednoznaczności można zapisać warunkowo. Dla klasy struktur
+\(\mathcal C\), zestawu warunków \(A\) i klasy geometrii
+\(\mathcal G\), struktura wymusza geometrię \(G_0\), jeżeli
+każda geometria zgodna z tymi warunkami jest równoważna \(G_0\):
+\[
+\forall G\in\mathcal G:\quad A(R)\Rightarrow G\cong G_0.
+\]
+Równoważność \(\cong\) musi być określona dla danego celu
+(np. izometria, izomorfizm topologiczny lub izomorfizm
+kombinatoryczny). Nie wolno utożsamiać jednoznaczności geometrii
+z jednoznacznością jej współrzędnego przedstawienia.
+
+**Wynik U11:** struktura może wymuszać konkretną geometrię, ale tylko
+wtedy, gdy jej relacje i ograniczenia są wystarczająco bogate względem
+jawnie określonej klasy geometrii. Nie ma uniwersalnego minimum
+niezależnego od tej klasy.
+
+### A12 — Warunkowe wyprowadzanie geometrii z propagacji
+
+Jeżeli oddziaływania propagują się według określonego prawa, a
+obserwowane czasy przejścia i relacje między zdarzeniami są dostępne
+w dostatecznie bogatym i kontrolowanym zbiorze pomiarów, to dane
+propagacyjne mogą wyznaczać lub ograniczać geometrię relacji, w
+których zachodzi propagacja.
+
+To nie jest twierdzenie, że pojedynczy czas przelotu sam w sobie
+wyznacza przestrzeń. Jest to zasada warunkowa dla odwrotnego problemu
+geometrycznego: z obserwowanych skutków propagacji próbujemy
+zrekonstruować strukturę geometryczną, która te skutki dopuszcza.
+
+Dla znanego prawa propagacji o lokalnej prędkości \(v\), czas
+przejścia wzdłuż drogi \(\gamma\) można zapisać schematycznie:
+\[
+T(\gamma)=\int_\gamma \frac{ds}{v}.
+\]
+W szczególnym przypadku izotropowego ośrodka optycznego o współczynniku
+załamania \(n(x)\):
+\[
+T(\gamma)=\frac{1}{c}\int_\gamma n(x)\,ds.
+\]
+W takim modelu pomiar czasu wiąże się bezpośrednio z długością
+optyczną drogi. Jeżeli ośrodek jest jednorodny i prędkość znana,
+czas przelotu daje długość drogi w tym modelu. Jeżeli prędkość,
+współczynnik ośrodka lub anizotropia są nieznane, sam pomiar czasu
+nie rozdziela jednoznacznie geometrii od właściwości ośrodka.
+
+W bardziej ogólnym opisie prawo propagacji może wyznaczać metrykę
+optyczną, akustyczną albo inną metrykę efektywną. Nie wolno bez
+dodatkowego dowodu utożsamiać takiej metryki z pełną geometrią
+przestrzeni ani z geometrią wszystkich oddziaływań.
+
+#### Warunki identyfikowalności
+
+Aby z danych propagacyjnych wnioskować o geometrii, należy określić:
+
+1. **Zdarzenia źródłowe i odbiorcze** oraz sposób ich identyfikacji.
+2. **Zegar i synchronizację:** dla pomiaru jednokierunkowego trzeba
+   kontrolować synchronizację zegarów lub znać równoważną procedurę
+   porównania. Pomiar obiegu tam i z powrotem ma inne założenia.
+3. **Prawo propagacji:** prędkość, zależność od położenia, kierunku,
+   częstotliwości i stanu ośrodka, o ile są istotne.
+4. **Dostateczne pokrycie relacji:** wiele źródeł, odbiorników i
+   kierunków lub dróg propagacji. Pojedyncza para zdarzeń daje
+   ograniczenie, a nie pełną rekonstrukcję.
+5. **Kontrolę dróg alternatywnych:** wielodrogowość, odbicia,
+   załamania, rozpraszanie i wybór pierwszego nadejścia mogą zmieniać
+   interpretację danych.
+6. **Warunki jednoznaczności:** trzeba wskazać klasę dopuszczalnych
+   geometrii i ośrodków oraz wykazać, że różne modele nie generują
+   tych samych danych pomiarowych, poza dopuszczoną równoważnością.
+7. **Stabilność:** małe błędy czasów pomiaru nie powinny powodować
+   niekontrolowanie dużych zmian zrekonstruowanej geometrii.
+
+#### Próby i kontrole
+
+**Próba 1 — znana prędkość w jednorodnym ośrodku.** Dla znanej
+prędkości i kontrolowanej drogi zależność czasu od długości pozwala
+wyznaczyć długość w przyjętym modelu propagacji. To potwierdza
+możliwość pomiaru geometrycznego, ale nie dowodzi, że geometria
+została wyprowadzona bez założeń: prawo prędkości i model drogi
+zostały już określone.
+
+**Próba 2 — nieznany ośrodek.** Ten sam czas przejścia może wynikać
+z krótszej drogi przy mniejszej prędkości albo dłuższej drogi przy
+większej prędkości. Bez dodatkowych danych geometria i właściwości
+ośrodka są nierozdzielone. To kontrola negatywna dla naiwnej
+rekonstrukcji z pojedynczego czasu.
+
+**Próba 3 — wiele dróg i wiele par źródło–odbiornik.** Zbiór czasów
+przejścia może ograniczyć lub, przy odpowiednich założeniach,
+jednoznacznie wyznaczyć metrykę. W matematyce istnieją takie
+zagadnienia odwrotne, m.in. tomografia czasów przejścia i problem
+sztywności brzegowej. Wyniki jednoznaczności zależą jednak od
+założeń o klasie metryki, obszarze, dostępnych danych i geometrii
+brzegu; nie są uniwersalną gwarancją dla dowolnego ośrodka.
+
+**Próba 4 — kontrola współrzędnych.** Rekonstrukcję należy uznawać
+za tę samą geometrię, jeżeli modele różnią się wyłącznie
+przedstawieniem współrzędnym i zachowują odpowiednią strukturę
+metryczną. Sama zmiana współrzędnych nie jest zmianą geometrii.
+
+**Próba 5 — kontrola Chronoprocesu.** Obecny
+\(\Xi=(T,x,\Gamma,\varphi)\) używa \(T\) jako uporządkowanego
+indeksu próbek. Nie zawiera jeszcze jawnych danych źródło–odbiornik,
+modelu drogi propagacji ani operatora rekonstrukcji metryki.
+Dlatego nie można twierdzić, że istniejący Chronoproces wykonał już
+rekonstrukcję geometrii z czasów propagacji. Do takiego testu trzeba
+zaprojektować osobny protokół lub rozszerzenie z zachowaniem
+dotychczasowych typów i rozdzielenia gałęzi.
+
+#### Wynik sprawdzającego 14
+
+Geometria może być wyznaczana lub ograniczana przez relacje
+propagacyjne, a w określonych klasach problemów nawet rekonstruowana
+z danych czasów przejścia. Nie jest to jednak wyprowadzenie
+z samych liczb czasu bez założeń. Dane są skutkiem współdziałania
+geometrii, prawa propagacji, ośrodka i procedury pomiarowej.
+
+Dla TIMDR najważniejszy wniosek brzmi: **propagacja może być
+źródłem ograniczeń geometrycznych, a nie tylko pomiarem wcześniej
+założonej geometrii**, pod warunkiem że prawo propagacji i warunki
+identyfikowalności są jawne i poddane testom.
+
+### Podstawa matematyczna i empiryczna
+
+- Gunther Uhlmann, [Inverse problems: seeing the unseen](https://link.springer.com/article/10.1007/s13373-014-0051-9), *Bulletin of Mathematical Sciences* (2014) — przegląd tomografii czasów przejścia i problemu sztywności brzegowej.
+- Institute for Mathematics and its Applications, University of Minnesota, [Travel Time Tomography](https://cse.umn.edu/ima/travel-time-tomography) — opis rekonstrukcji metryki i prędkości propagacji z danych brzegowych.
+- Joonas Ilmavirta i in., [Lipschitz Stability of Travel Time Data](https://link.springer.com/article/10.1007/s12220-025-02084-3), *Journal of Geometric Analysis* (2025) — wynik stabilnej rekonstrukcji określonych przestrzeni długościowych z danych czasów przejścia przy sprecyzowanych założeniach.
+
+**Granica wyniku:** powyższe prace potwierdzają istnienie i matematyczną wykonalność określonych rekonstrukcji odwrotnych. Nie dowodzą aksjomatów TIMDR, nie potwierdzają hipotezy A5 w jej najszerszej postaci i nie oznaczają, że przeprowadzono już eksperyment na danych TIMDR.
+
