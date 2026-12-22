@@ -203,3 +203,22 @@ Nie dodajemy teraz wygładzania ani kolejnych pochodnych do rdzenia. Obecne `x_r
 ### 10.7 Status reprodukcji
 
 Zaktualizowano skrypt tak, aby wczytywał rzeczywiste znaczniki czasu, liczył sygnał, tempo i zmianę tempa oraz wykonywał globalne i blokowe kontrole. Skrypt nie został jeszcze uruchomiony w środowisku z repozytoriami siostrzanymi. Testy Pythona rozszerzonego Chronoprocesu również wymagają osobnego przebiegu. Powyższe liczby pochodzą z niezależnego obliczenia na zawartości obu plików CSV, a nie z deklarowanego uruchomienia nowej wersji skryptu.
+
+
+### 10.8 Kontrola między stacjami CLC i RIO
+
+Dodatkowo porównano równocześnie zarejestrowane przebiegi CLC i RIO w tych samych trzech oknach. Przed obliczeniem korelacji odjęto osobny trend liniowy w każdym oknie i stacji. Przeszukano przesunięcia od −15 do +15 sekund. Konwencja: korelacja (corr(CLC[i], RIO[i+lag])); dodatnie opóźnienie oznacza parowanie próbki CLC z późniejszą próbką RIO.
+
+| Okno | Korelacja przy zerowym przesunięciu | Największa dodatnia korelacja w ±15 s | Przesunięcie |
+|---|---:|---:|---:|
+| przed zdarzeniem | 0,009 | 0,317 | −6,01 s |
+| wczesna koda | 0,012 | 0,200 | +4,50 s |
+| późna koda | −0,084 | 0,233 | −8,35 s |
+
+Korelacja przy zerowym przesunięciu jest bliska zeru w każdym oknie. Maksima w przeszukiwanym zakresie pozostają umiarkowane i wypadają przy różnych opóźnieniach. Nie wykazano więc prostego, silnego podobieństwa przebiegów CLC i RIO po jednym stałym przesunięciu czasowym.
+
+**Ostrożna interpretacja:** silna ciągłość wewnątrz pojedynczej stacji nie oznacza silnej zgodności próbek między stacjami. Lokalna dynamika zapisu i wspólna składowa rejestrowanego zdarzenia to odrębne pytania. Nie wolno jednak wyciągać z tej tabeli wniosku, że stacje nie rejestrują tego samego zdarzenia: niska korelacja może wynikać z odległości, różnic propagacji, lokalnego ośrodka, orientacji/odpowiedzi instrumentu, wielodrogowości i niejednorodności sygnału.
+
+To porównanie nie jest testem lokalizacji źródła ani rekonstrukcji geometrii. Dwa kanały jednego zdarzenia nie stanowią też niezależnych replikacji. Dodatkowo maksimum korelacji jest wybierane spośród wielu opóźnień, dlatego nie podajemy dla niego p-value bez osobnego modelu zerowego i korekty za przeszukiwanie opóźnień.
+
+Skrypt powtarzający zawiera teraz tę kontrolę między stacjami; jego wykonanie w środowisku repozytoriów siostrzanych nadal pozostaje do potwierdzenia.
